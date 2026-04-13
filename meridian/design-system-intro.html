@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meridian Design System — Introduction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    colors: {
+                        'mccs-red':       '#b91c1c',
+                        'mccs-blue':      '#1e3a8a',
+                        'military-gold':  '#d97706',
+                        'family-gold':    '#C9A227'
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        body { background: #f8fafc; color: #0f172a; font-family: 'Manrope', sans-serif; }
+        
+        #sg-sidebar {
+            position: fixed; top: 0; left: 0; width: 220px; height: 100vh;
+            overflow-y: auto; background: #0f1f3d; padding: 1.5rem 1rem; z-index: 200;
+        }
+        #sg-sidebar a {
+            display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.08em; color: rgba(255,255,255,0.45); padding: 0.35rem 0.6rem;
+            border-radius: 0.3rem; text-decoration: none; transition: color 0.15s, background 0.15s;
+        }
+        #sg-sidebar a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+        #sg-sidebar a.sg-active { color: #fff; background: rgba(185,28,28,0.3); }
+        #sg-sidebar .sg-section-head {
+            font-size: 0.6rem; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.2em; color: rgba(255,255,255,0.2); padding: 1rem 0.6rem 0.3rem; pointer-events: none;
+        }
+
+        #sg-main { margin-left: 220px; padding: 0; max-width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* Menu Drawer & Top Bar Styles */
+        .sg-top-bar {
+            display: none;
+            background: #0f1f3d;
+            padding: 1rem;
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 150;
+            color: white;
+            align-items: center;
+        }
+        .sg-menu-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        .sg-overlay {
+            display: none;
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 190;
+        }
+        .sg-overlay.active { display: block; }
+        
+        @media (max-width: 1024px) {
+            .sg-top-bar { display: flex; }
+            #sg-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                box-shadow: 4px 0 20px rgba(0,0,0,0.5);
+            }
+            #sg-sidebar.active {
+                transform: translateX(0);
+            }
+            #sg-main { margin-left: 0; padding-top: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navigation Bar (Mobile) -->
+<div class="sg-top-bar">
+    <button class="sg-menu-btn" onclick="toggleSgMenu()" aria-label="Toggle Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <span style="font-size:1rem;font-weight:800;letter-spacing:0.05em;">Meridian Design System</span>
+</div>
+
+<!-- Overlay -->
+<div class="sg-overlay" onclick="toggleSgMenu()"></div>
+
+<nav id="sg-sidebar" aria-label="Style Guide Navigation">
+    <p style="font-size:0.7rem;font-weight:900;text-transform:uppercase;letter-spacing:0.15em;color:#fff;margin-bottom:1.5rem;line-height:1.2;">Meridian<br><span style="color:rgba(255,255,255,0.35);font-weight:700;">Design System</span></p>
+
+    <span class="sg-section-head">Overview</span>
+    <a href="design-system-intro.html" class="sg-active">Introduction</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="components.html">Components</a>
+
+    <span class="sg-section-head">Design Guide</span>
+    <a href="styleguide.html">Full Style Guide</a>
+
+    <span class="sg-section-head">Foundation</span>
+    <a href="styleguide.html#sg-brand">Brand Colors</a>
+    <a href="styleguide.html#sg-surface">Surface Colors</a>
+    <a href="styleguide.html#sg-typography">Typography</a>
+    <a href="styleguide.html#sg-icons">Icon System</a>
+    <a href="styleguide.html#sg-spacing">Spacing &amp; Layout</a>
+    <a href="styleguide.html#sg-motion">Motion &amp; Timing</a>
+    <a href="styleguide.html#sg-zindex">Z-Index Stack</a>
+
+    <span class="sg-section-head">Components</span>
+    <a href="styleguide.html#sg-buttons">Buttons</a>
+    <a href="styleguide.html#sg-cards-neumorphic">Cards — Neumorphic</a>
+    <a href="styleguide.html#sg-cards-flat">Cards — Flat</a>
+    <a href="styleguide.html#sg-nav">Navigation Bar</a>
+    <a href="styleguide.html#sg-eyebrow">Section Eyebrows</a>
+    <a href="styleguide.html#sg-forms">Form Elements</a>
+    <a href="styleguide.html#sg-checkboxes">Checkboxes &amp; Tooltip</a>
+    <a href="styleguide.html#sg-carousel">Promo Carousel</a>
+    <a href="styleguide.html#sg-drawer">Events Drawer</a>
+    <a href="styleguide.html#sg-map">Map &amp; Location List</a>
+    <a href="styleguide.html#sg-modal">Directory Modal</a>
+    <a href="styleguide.html#sg-gold">Metallic Gold Text</a>
+    <a href="styleguide.html#sg-skeleton">Loading Skeleton</a>
+
+    <span class="sg-section-head">Sections / Pages</span>
+    <a href="styleguide.html#sg-hero">Hero Variants</a>
+    <a href="styleguide.html#sg-vision">Vision Sections</a>
+    <a href="styleguide.html#sg-sponsors">Sponsor Strip</a>
+    <a href="styleguide.html#sg-newsletter">Newsletter Strip</a>
+
+    <span class="sg-section-head">Gaps &amp; Missing</span>
+    <a href="styleguide.html#sg-gaps">All Identified Gaps</a>
+</nav>
+
+<main id="sg-main">
+    <!-- Hero Banner -->
+    <header class="relative bg-mccs-blue overflow-hidden text-white py-24 px-10 md:px-20">
+        <div class="absolute inset-0 bg-gradient-to-br from-mccs-blue to-gray-900 opacity-90 z-0"></div>
+        <div class="absolute top-[-30%] right-[-10%] w-[600px] h-[600px] bg-red-700 rounded-full blur-3xl opacity-20 z-0 pointer-events-none"></div>
+        <div class="relative z-10 max-w-5xl">
+            <span class="inline-block bg-white/10 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase border border-white/20 mb-6">MCCS Enterprise</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter leading-tight mb-6 flex flex-col gap-2">
+                <span class="text-3xl font-bold tracking-widest uppercase text-white/50 mb-2">The Meridian System</span>
+                <span>Designing for <br><span class="text-blue-300">Purpose</span> and <span class="text-red-300">Action</span></span>
+            </h1>
+            <p class="text-lg md:text-xl text-blue-100 max-w-2xl font-medium leading-relaxed mt-4">
+                The design of our website has two main goals: to connect emotionally with users (Vision) and to help them get things done quickly (Utility).
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="max-w-6xl mx-auto px-10 py-20 flex-1 w-full">
+        
+        <div class="mb-20 max-w-3xl">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-6 tracking-tight">The Meridian Philosophy</h2>
+            <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                A <strong>meridian</strong> is the line where two distinct hemispheres meet. For our enterprise website, those two hemispheres are <strong>Vision</strong> and <strong>Utility</strong>.
+            </p>
+            <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                This duality directly maps to our patrons' journey. <strong>Vision</strong> embraces first-time users who are discovering MCCS or exploring our programs, creating a welcoming and intimate experience. <strong>Utility</strong> empowers returning users who already know what we offer and simply need to accomplish a goal quickly and painlessly.
+            </p>
+            <p class="text-slate-800 text-2xl font-extrabold leading-relaxed mt-10 border-l-4 border-mccs-red pl-6 py-2">
+                Our interface is designed to step out of the way, allowing our patrons to become the hero of their own story.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12">
+            
+            <!-- Vision Casting Panel -->
+            <div class="bg-white rounded-3xl p-10 shadow-sm border border-slate-200 relative overflow-hidden group hover:shadow-xl transition-shadow duration-300">
+                <div class="w-16 h-16 rounded-2xl bg-blue-50 text-mccs-blue flex items-center justify-center mb-8 relative z-10 border border-blue-100 font-extrabold text-2xl">
+                    V
+                </div>
+                
+                <h3 class="text-2xl font-extrabold text-slate-900 mb-4 relative z-10">Vision Casting</h3>
+                <p class="text-blue-600 font-bold text-sm tracking-widest uppercase mb-4 relative z-10">Intimacy and Connection</p>
+                
+                <p class="text-slate-600 leading-relaxed mb-8 relative z-10">
+                    Vision pages tell our story. We use large photos, bold text, and flat design to build a personal connection. This clean style keeps the focus on the Marine Corps community without distractions.
+                </p>
+                
+                <ul class="space-y-3 relative z-10 list-disc pl-5 text-slate-700">
+                    <li class="pl-1 text-sm font-semibold">Big, high-quality photos</li>
+                    <li class="pl-1 text-sm font-semibold">Large, easy-to-read text</li>
+                    <li class="pl-1 text-sm font-semibold">Flat design without heavy shadows</li>
+                    <li class="pl-1 text-sm font-semibold">Dark blue sections to highlight important messages</li>
+                </ul>
+            </div>
+
+            <!-- Utility Panel -->
+            <div class="bg-slate-50 rounded-3xl p-10 shadow-inner border border-slate-200 relative overflow-hidden group hover:bg-slate-100 transition-colors duration-300">
+                <div class="w-16 h-16 rounded-2xl bg-white shadow-md text-mccs-red flex items-center justify-center mb-8 relative z-10 font-extrabold text-2xl">
+                    U
+                </div>
+                
+                <h3 class="text-2xl font-extrabold text-slate-900 mb-4 relative z-10">Utility and Execution</h3>
+                <p class="text-red-700 font-bold text-sm tracking-widest uppercase mb-4 relative z-10">Getting Stuff Done</p>
+                
+                <p class="text-slate-600 leading-relaxed mb-8 relative z-10">
+                    Utility pages help users complete tasks. When users need to find a place, sign up for an event, or check hours, we use neumorphic design. This soft style looks like physical buttons and cards. It shows users exactly what they can click and use.
+                </p>
+                
+                <ul class="space-y-3 relative z-10 list-disc pl-5 text-slate-700">
+                    <li class="pl-1 text-sm font-semibold">Soft, physical-looking buttons and cards</li>
+                    <li class="pl-1 text-sm font-semibold">Clear signals for what to click</li>
+                    <li class="pl-1 text-sm font-semibold">Light colors that are easy to read</li>
+                    <li class="pl-1 text-sm font-semibold">Organized lists and directories</li>
+                </ul>
+            </div>
+
+        </div>
+        
+        <div class="mt-16 mb-24 text-center">
+            <a href="styleguide.html" class="inline-flex items-center justify-center gap-2 bg-mccs-blue hover:bg-blue-900 text-white px-8 py-4 rounded-xl font-bold transition-transform hover:-translate-y-1 shadow-lg hover:shadow-blue-900/30">
+                Explore the Components
+            </a>
+        </div>
+
+        <!-- Resources Section -->
+        <div class="mb-12 max-w-3xl border-t border-slate-200 pt-16">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-4 tracking-tight">Resources</h2>
+            <p class="text-slate-600 text-lg leading-relaxed mb-10">
+                Everything you need to design and build digital experiences for the USMC MCCS enterprise.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-24">
+            <!-- Imagery -->
+            <a href="#" class="group block p-6 border border-slate-200 rounded-2xl bg-white hover:border-blue-300 hover:shadow-md transition-all">
+                <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center mb-6 text-slate-700 group-hover:text-mccs-blue group-hover:bg-blue-50 transition-colors">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Imagery</h4>
+                <p class="text-sm text-slate-500 font-medium">Download approved photography, image standards, and cropping guidelines.</p>
+            </a>
+
+            <!-- Typography -->
+            <a href="#" class="group block p-6 border border-slate-200 rounded-2xl bg-white hover:border-blue-300 hover:shadow-md transition-all">
+                <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center mb-6 text-slate-700 group-hover:text-mccs-blue group-hover:bg-blue-50 transition-colors">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Typography</h4>
+                <p class="text-sm text-slate-500 font-medium">Get the Manrope type family and font scaling guidelines.</p>
+            </a>
+
+            <!-- Branding -->
+            <a href="#" class="group block p-6 border border-slate-200 rounded-2xl bg-white hover:border-blue-300 hover:shadow-md transition-all">
+                <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center mb-6 text-slate-700 group-hover:text-mccs-blue group-hover:bg-blue-50 transition-colors">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Brand Assets</h4>
+                <p class="text-sm text-slate-500 font-medium">Logos, color palettes, and official brand guidelines.</p>
+            </a>
+        </div>
+
+        <!-- What's New Section -->
+        <div class="bg-blue-50 rounded-3xl p-10 border border-blue-100">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">What's New</h2>
+                <span class="bg-mccs-blue text-white text-xs font-bold px-3 py-1 rounded-full">v1.0.0</span>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Log item -->
+                <div class="flex gap-4">
+                    <div class="w-2 h-2 mt-2 rounded-full bg-mccs-blue flex-shrink-0"></div>
+                    <div>
+                        <h4 class="font-bold text-slate-900">Meridian Launch</h4>
+                        <p class="text-sm text-slate-600 mt-1">Initial release of the design system highlighting the Vision and Utility structure. Added neumorphic foundations, typography scales, and core brand color variables.</p>
+                    </div>
+                </div>
+                <!-- Log item -->
+                <div class="flex gap-4">
+                    <div class="w-2 h-2 mt-2 rounded-full bg-slate-300 flex-shrink-0"></div>
+                    <div>
+                        <h4 class="font-bold text-slate-900">Events Drawer Pattern</h4>
+                        <p class="text-sm text-slate-600 mt-1">Formalized the sliding side-drawer structure for event discovery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<script>
+    function toggleSgMenu() {
+        document.getElementById('sg-sidebar').classList.toggle('active');
+        document.querySelector('.sg-overlay').classList.toggle('active');
+    }
+</script>
+</body>
+</html>

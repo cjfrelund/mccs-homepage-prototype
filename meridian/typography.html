@@ -1,0 +1,1482 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typography - Meridian Design System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mccs-red':  '#c8102e',
+                        'mccs-blue': '#102A45',
+                        'mccs-gold': '#b5924b',
+                    },
+                    fontFamily: {
+                        sans:  ['Manrope', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Manrope — the brand typeface used throughout the homepage -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet">
+    <!-- Styleguide base styles -->
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        /* Sidebar layout */
+        :root {
+            --sidebar-width: 260px;
+            --topbar-height: 60px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Manrope', system-ui, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        /* Top bar for mobile */
+        .sg-top-bar {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--topbar-height);
+            background-color: #0f172a;
+            color: white;
+            z-index: 50;
+            align-items: center;
+            padding: 0 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .sg-menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.5rem;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #sg-sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: #0f172a;
+            color: #94a3b8;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            box-sizing: border-box;
+            border-right: 1px solid #1e293b;
+            z-index: 40;
+            transition: transform 0.3s ease;
+        }
+        #sg-sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            margin-bottom: 0.25rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        #sg-sidebar a:hover {
+            background-color: #1e293b;
+            color: white;
+        }
+        #sg-sidebar a.sg-active {
+            background-color: #c8102e;
+            color: white;
+            font-weight: 600;
+        }
+        .sg-section-head {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            padding-left: 0.75rem;
+        }
+
+        #sg-main {
+            margin-left: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .sg-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 30;
+        }
+
+        @media (max-width: 1024px) {
+            .sg-top-bar { display: flex; }
+            #sg-sidebar { transform: translateX(-100%); padding-top: calc(var(--topbar-height) + 1rem); }
+            #sg-sidebar.open { transform: translateX(0); }
+            #sg-main { margin-left: 0; padding-top: var(--topbar-height); }
+            .sg-overlay.open { display: block; }
+        }
+
+        /* Demo environments */
+        .demo-box-vision {
+            background: linear-gradient(135deg, #102A45 0%, #081021 100%);
+            border: 1px solid #1e3a8a;
+        }
+        .demo-box-utility {
+            background-color: #f1f4f8;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Demo: fluid sizes */
+        .demo-display-1 { font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+        .demo-display-2 { font-size: clamp(2.25rem, 4vw + 1rem, 3.75rem); font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+        .demo-display-3 { font-size: clamp(2rem, 3vw + 1rem, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+        .demo-display-4 { font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+
+        .demo-display-1-vision { font-size: clamp(2.5rem, 5vw + 1rem, 5rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.05em; }
+
+        /* Code block */
+        .code-block {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            font-size: 0.8125rem;
+            overflow-x: auto;
+            margin-top: 0;
+        }
+
+        /* -- Contenteditable previews -- */
+        [contenteditable] { outline: none; cursor: text; }
+        [contenteditable]:hover { opacity: 0.82; }
+        [contenteditable]:focus { opacity: 1; }
+        [contenteditable]:focus { border-bottom: 1px dashed rgba(200,16,46,0.55); }
+        [contenteditable]:empty::before {
+            content: attr(data-placeholder);
+            opacity: 0.28;
+            pointer-events: none;
+        }
+
+        /* -- Type Tester bar -- */
+        .tester-bar {
+            position: sticky;
+            top: 1rem;
+            z-index: 40;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .tester-input {
+            font-family: 'Manrope', system-ui, sans-serif;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            height: 46px;
+            padding: 0 1rem;
+            border-radius: 0.5rem;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .tester-input-vision { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: white; }
+        .tester-input-vision::placeholder { color: rgba(255,255,255,0.28); }
+        .tester-input-vision:focus { outline: none; background: rgba(255,255,255,0.12); border-color: rgba(200,16,46,0.7); box-shadow: 0 0 0 3px rgba(200,16,46,0.12); }
+        .tester-input-utility { background: white; border: 1px solid #e2e8f0; color: #0f172a; }
+        .tester-input-utility::placeholder { color: #94a3b8; }
+        .tester-input-utility:focus { outline: none; border-color: #c8102e; box-shadow: 0 0 0 3px rgba(200,16,46,0.09); }
+
+        .red-word-input-vision {
+            font-family: 'Manrope', system-ui, sans-serif;
+            font-size: 0.875rem;
+            font-weight: 700;
+            height: 46px;
+            padding: 0 1rem;
+            border-radius: 0.5rem;
+            background: rgba(200,16,46,0.15);
+            border: 1px solid rgba(200,16,46,0.45);
+            color: #fca5a5;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .red-word-input-vision::placeholder { color: rgba(200,16,46,0.4); }
+        .red-word-input-vision:focus { outline: none; border-color: #c8102e; box-shadow: 0 0 0 3px rgba(200,16,46,0.18); }
+        .red-word-input-utility {
+            font-family: 'Manrope', system-ui, sans-serif;
+            font-size: 0.875rem;
+            font-weight: 700;
+            height: 46px;
+            padding: 0 1rem;
+            border-radius: 0.5rem;
+            background: #fff0f2;
+            border: 1px solid #fca5a5;
+            color: #c8102e;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .red-word-input-utility::placeholder { color: #fca5a5; }
+        .red-word-input-utility:focus { outline: none; border-color: #c8102e; box-shadow: 0 0 0 3px rgba(200,16,46,0.09); }
+        .red-match-hint {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* -- Role card chrome -- */
+        .role-badge {
+            display: inline-block;
+            font-size: 8.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            padding: 2px 8px 2px;
+            border-radius: 999px;
+            border: 1px solid #334155;
+            color: #64748b;
+            vertical-align: middle;
+            margin-left: 0.5rem;
+            position: relative;
+            top: -2px;
+        }
+        .type-feeling { font-size: 0.8125rem; font-style: italic; color: #94a3b8; margin: 0.25rem 0 0.75rem; line-height: 1.5; }
+        .used-in-chip {
+            display: inline-block;
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #1e293b;
+            color: #94a3b8;
+        }
+
+        /* -- Type hierarchy reference table -- */
+        .type-table { width: 100%; border-collapse: collapse; }
+        .type-table th { font-size: 8.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.14em; padding: 0.75rem 1rem 0.75rem 0; text-align: left; border-bottom: 2px solid #e2e8f0; opacity: 0.6; }
+        .type-table td { padding: 1.25rem 1rem 1.25rem 0; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+        .type-table th:last-child, .type-table td:last-child { padding-right: 0; }
+        .type-table .role-name { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.18em; white-space: nowrap; color: #64748b; }
+        .type-table .spec-text { font-size: 10px; font-family: monospace; color: #94a3b8; white-space: nowrap; }
+
+        /* -- Role card -- */
+        .role-card { margin-bottom: 3.5rem; }
+        .role-card-header { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.25rem; flex-wrap: wrap; }
+        .role-card-name { font-size: 0.8125rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.16em; color: #334155; }
+        .role-card-divider { height: 1px; background: #e2e8f0; margin-bottom: 1.5rem; }
+        .role-card-divider-dark { height: 1px; background: rgba(255,255,255,0.07); margin-bottom: 1.5rem; }
+        
+        .scale-header {
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 900; color: #c8102e;
+            border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-top: 4rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .scale-header-dark { border-bottom: 2px solid rgba(255,255,255,0.1); color: #fca5a5; }
+
+        /* Editorial Annotations */
+        .annotation-line { position: absolute; left: -1rem; border-left: 2px dashed #c8102e; padding-left: 1rem; }
+        .annotation-label { position: absolute; left: -6.5rem; top: 0; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #c8102e; text-align: right; width: 5rem; }
+
+    </style>
+</head>
+<body class="bg-slate-50 relative">
+
+<!-- Mobile Top Bar -->
+<div class="sg-top-bar">
+    <button class="sg-menu-btn" onclick="toggleSgMenu()" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span style="font-size:1rem;font-weight:800;letter-spacing:0.05em;">Meridian Design System</span>
+</div>
+
+<!-- Overlay -->
+<div class="sg-overlay" onclick="toggleSgMenu()"></div>
+
+<nav id="sg-sidebar" aria-label="Style Guide Navigation">
+    <p style="font-size:0.7rem;font-weight:900;text-transform:uppercase;letter-spacing:0.15em;color:#fff;margin-bottom:1.5rem;line-height:1.2;">Meridian<br><span style="color:rgba(255,255,255,0.35);font-weight:700;">Design System</span></p>
+
+    <span class="sg-section-head">Design Guide</span>
+    <a href="styleguide.html">Full Style Guide</a>
+
+    <span class="sg-section-head">Foundation</span>
+    <a href="styleguide.html#sg-brand">Brand Colors</a>
+    <a href="styleguide.html#sg-surface">Surface Colors</a>
+    <a href="typography.html" class="sg-active">Typography</a>
+    <a href="styleguide.html#sg-icons">Icon System</a>
+    <a href="styleguide.html#sg-spacing">Spacing &amp; Layout</a>
+    <a href="styleguide.html#sg-motion">Motion &amp; Timing</a>
+    <a href="styleguide.html#sg-zindex">Z-Index Stack</a>
+
+    <span class="sg-section-head">Components</span>
+    <a href="buttons.html">Buttons</a>
+    <a href="styleguide.html#sg-cards-neumorphic">Cards &ndash; Neumorphic</a>
+    <a href="styleguide.html#sg-cards-flat">Cards &ndash; Flat</a>
+    <a href="styleguide.html#sg-nav">Navigation Bar</a>
+    <a href="styleguide.html#sg-eyebrow">Section Eyebrows</a>
+    <a href="styleguide.html#sg-forms">Form Elements</a>
+    <a href="styleguide.html#sg-checkboxes">Checkboxes &amp; Tooltip</a>
+    <a href="styleguide.html#sg-carousel">Promo Carousel</a>
+    <a href="styleguide.html#sg-drawer">Events Drawer</a>
+    <a href="styleguide.html#sg-map">Map &amp; Location List</a>
+    <a href="styleguide.html#sg-modal">Directory Modal</a>
+    <a href="styleguide.html#sg-gold">Metallic Gold Text</a>
+    <a href="styleguide.html#sg-skeleton">Loading Skeleton</a>
+
+    <span class="sg-section-head">Sections / Pages</span>
+    <a href="styleguide.html#sg-hero">Hero Variants</a>
+    <a href="styleguide.html#sg-vision">Vision Sections</a>
+    <a href="styleguide.html#sg-sponsors">Sponsor Strip</a>
+    <a href="styleguide.html#sg-newsletter">Newsletter Strip</a>
+
+    <span class="sg-section-head">Gaps &amp; Missing</span>
+    <a href="styleguide.html#sg-gaps">All Identified Gaps</a>
+</nav>
+
+<main id="sg-main">
+
+    <header class="py-16 px-10 md:px-20 bg-white border-b border-slate-200">
+        <div class="max-w-5xl">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-mccs-red font-bold text-sm tracking-widest uppercase">Foundation</span>
+                <span class="text-slate-300">/</span>
+                <span class="text-slate-500 font-medium text-sm tracking-widest uppercase">Typography</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-6">
+                Typography
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl leading-relaxed">
+                Meridian uses one font: <strong>Manrope</strong>. We change how it looks based on the page you are building. Good typography makes our website easy to read and simple to navigate. We use big, bold text to grab attention on landing pages, and clean, organized text to make reading articles easy.
+            </p>
+        </div>
+    </header>
+
+    <section class="max-w-5xl mx-auto px-10 py-12 flex-1 w-full">
+
+        <!-- -- SYSTEM PRINCIPLES -- -->
+        <div class="mb-12">
+            <h2 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6">How We Build Pages</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="material-symbols-outlined text-mccs-red mb-3 text-[28px]">code_blocks</span>
+                    <h3 class="font-bold text-slate-900 mb-2">Use the Right HTML Tag</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Always use proper tags (like <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>) so screen readers can understand the page. Use our CSS classes to change how the text looks. Don't pick an <code>&lt;h3&gt;</code> just because you want medium-sized text.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="material-symbols-outlined text-mccs-blue mb-3 text-[28px]">width</span>
+                    <h3 class="font-bold text-slate-900 mb-2">Text Resizes Automatically</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Our biggest "Display" headings shrink automatically when viewed on a mobile phone. You don't need to write extra code to make sure text fits on small screens.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="material-symbols-outlined text-slate-700 mb-3 text-[28px]">view_quilt</span>
+                    <h3 class="font-bold text-slate-900 mb-2">Group Text Logically</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Text works best in groups. Pair a small "Eyebrow" category label with a big Heading and a short Lead paragraph. This helps break dense information into easy-to-read chunks.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- -- TYPOGRAPHY IN UX: DISPLAY VS HEADING -- -->
+        <div class="mb-12 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-slate-50 border-b border-slate-200 px-8 py-4">
+                <h2 class="text-sm font-bold text-slate-800 uppercase tracking-widest flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-mccs-blue">compare_arrows</span>
+                    Display Text vs. Headings
+                </h2>
+            </div>
+            <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-mccs-red">view_agenda</span> Display Text
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <strong>Purpose: Grab attention.</strong> Display text is massive and bold. It's meant to be the first thing a user sees, setting the mood for the whole page. 
+                    </p>
+                    <ul class="text-sm text-slate-600 space-y-2 list-disc pl-4 marker:text-slate-300">
+                        <li><strong>Where to use it:</strong> Homepages, major campaign headers, and big feature callouts.</li>
+                        <li><strong>The rule:</strong> Keep it under 5 words. Because the letters are packed so tightly together, nobody wants to read a full sentence of giant text.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-slate-700">format_h1</span> Headings (H1-H6)
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <strong>Purpose: Organize the page.</strong> Headings are clean and easy to read. They break up long pages so people can skim quickly and find exactly what they are looking for.
+                    </p>
+                    <ul class="text-sm text-slate-600 space-y-2 list-disc pl-4 marker:text-slate-300">
+                        <li><strong>Where to use it:</strong> Article titles, program directories, and splitting up long paragraphs of text.</li>
+                        <li><strong>The rule:</strong> Use these for full sentences or longer, descriptive titles. They are built to be highly readable.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Semantics vs Style Explanation -->
+            <div class="bg-slate-50 border-t border-slate-200 p-8">
+                <h3 class="text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-mccs-gold">lightbulb</span> Always use an &lt;h1&gt; for the page title
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Good websites are accessible. Every single page must have exactly one <code>&lt;h1&gt;</code> tag for its main title so people using screen readers know what the page is about. The only difference is <em>which CSS class</em> you apply to it:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-slate-800 uppercase tracking-widest mb-2 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-[10px]">1</span> 
+                            Landing Pages
+                        </p>
+                        <p class="text-xs text-slate-500 mb-4 h-8">If you want it huge, apply a Display class to the <code>&lt;h1&gt;</code>.</p>
+                        <div class="bg-slate-800 text-slate-300 p-4 rounded-lg text-xs font-mono overflow-x-auto">
+                            <span class="text-slate-500">&lt;!-- Use the H1 tag, but make it massive --&gt;</span><br>
+                            <span class="text-pink-400">&lt;h1</span> <span class="text-blue-300">class=</span><span class="text-green-300">"display-1"</span><span class="text-pink-400">&gt;</span><br>
+                            &nbsp;&nbsp;Built to Serve<br>
+                            <span class="text-pink-400">&lt;/h1&gt;</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-slate-800 uppercase tracking-widest mb-2 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-[10px]">2</span> 
+                            Articles &amp; Directories
+                        </p>
+                        <p class="text-xs text-slate-500 mb-4 h-8">If you want it readable, apply a standard text class to the <code>&lt;h1&gt;</code>.</p>
+                        <div class="bg-slate-800 text-slate-300 p-4 rounded-lg text-xs font-mono overflow-x-auto">
+                            <span class="text-slate-500">&lt;!-- Use the H1 tag, make it easy to read --&gt;</span><br>
+                            <span class="text-pink-400">&lt;h1</span> <span class="text-blue-300">class=</span><span class="text-green-300">"text-4xl font-extrabold"</span><span class="text-pink-400">&gt;</span><br>
+                            &nbsp;&nbsp;Family Support Services<br>
+                            <span class="text-pink-400">&lt;/h1&gt;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Split Color Text Guidance -->
+            <div class="bg-white border-t border-slate-200 p-8">
+                <h3 class="text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-mccs-red">format_color_text</span> Split Color Text: Best Practices
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                    Use split-color text to emphasize one important word or phrase, not to decorate an entire sentence.
+                    Keep the meaning clear even if color is removed.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <p class="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Use Split Color When</p>
+                        <ul class="text-sm text-slate-600 space-y-2 list-disc pl-4 marker:text-slate-300">
+                            <li>You need one focal word in a hero or campaign heading.</li>
+                            <li>The phrase is short (usually 2-8 words).</li>
+                            <li>The highlighted word carries the primary message.</li>
+                            <li>The text appears in high-visibility areas (hero, major callout, section anchor).</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <p class="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Avoid Split Color When</p>
+                        <ul class="text-sm text-slate-600 space-y-2 list-disc pl-4 marker:text-slate-300">
+                            <li>The text is body copy, legal copy, labels, or metadata.</li>
+                            <li>You are highlighting multiple words in the same line.</li>
+                            <li>Color would be the only way users understand importance.</li>
+                            <li>The accent creates weak contrast against the background.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-slate-50 p-5 rounded-xl border border-slate-200">
+                    <p class="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Implementation Rule</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Highlight only one term per heading and keep the base heading readable without color.
+                        If the heading still works in grayscale, your split-color treatment is correct.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- -- APPLICATION GUIDE: STRATEGIC APPLICATION -- -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-4">Strategic Application</h2>
+            <p class="text-sm text-slate-600 leading-relaxed max-w-3xl mb-8">
+                <strong>Display text</strong> is meant to be <em>seen</em> rather than read. Its main job is to pull the user into the page and show off our brand personality. Because display text is meant to make a statement, it should be used carefully. <strong>If everything is shouting, nothing is heard.</strong>
+            </p>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 border-t-4 border-t-mccs-blue">
+                <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-mccs-blue">check_circle</span> Where to Use Display Text
+                </h3>
+                <p class="text-sm text-slate-500 mb-8">Use huge display text when you need to make a strong first impression or deliver a punchy message.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-slate-300 text-[18px] mt-0.5">home</span>
+                            <div>
+                                <strong class="text-sm text-slate-800 block">Homepages &amp; Landing Pages</strong>
+                                <span class="text-sm text-slate-600">The classic home for big text. Your main message should be confident and massive so it's the very first thing people see.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-slate-300 text-[18px] mt-0.5">auto_stories</span>
+                            <div>
+                                <strong class="text-sm text-slate-800 block">About &amp; History Pages</strong>
+                                <span class="text-sm text-slate-600">These pages show off our brand personality. A giant pull quote helps tell a compelling story.</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-slate-300 text-[18px] mt-0.5">horizontal_rule</span>
+                            <div>
+                                <strong class="text-sm text-slate-800 block">Major Section Breaks</strong>
+                                <span class="text-sm text-slate-600">On a very long scrolling page, dropping a few giant words into a dark banner helps signal that you are moving to a new topic.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-slate-300 text-[18px] mt-0.5">error</span>
+                            <div>
+                                <strong class="text-sm text-slate-800 block">404 Error Pages</strong>
+                                <span class="text-sm text-slate-600">A massive, playful "Oops!" or "404" turns a frustrating broken link into a fun brand moment.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Brief "Pages to Avoid" Callout -->
+                <div class="mt-10 pt-6 border-t border-slate-100 bg-slate-50 rounded-xl p-6">
+                    <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-mccs-red text-[18px]">info</span> What pages should avoid Display text?
+                    </h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Display fonts are practically impossible to read when used for long sentences. Avoid using them on <strong>Articles, Legal &amp; Policy Pages, Checkout Forms, or Dashboards</strong>. If reading comprehension or finding specific facts is the main goal of the page, stick to our standard, highly readable Headings.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex items-center gap-4 mb-0 border-b border-slate-200">
+            <button id="btn-tab-vision" class="document-tab active-tab px-6 py-4 font-bold text-sm tracking-wide uppercase border-b-2 border-mccs-red text-slate-900 transition-colors cursor-pointer">
+                Vision Typography
+            </button>
+            <button id="btn-tab-utility" class="document-tab px-6 py-4 font-bold text-sm tracking-wide uppercase border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition-colors cursor-pointer">
+                Utility Typography
+            </button>
+        </div>
+
+        <div id="tabs-container">
+
+        <!-- =======================================================
+             VISION TAB
+        ======================================================= -->
+        <div id="content-vision" class="tab-pane block pt-12">
+
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-2">Vision Typography</h2>
+            <p class="text-slate-500 mb-8 max-w-3xl leading-relaxed text-sm">
+                Vision type is built for dark backgrounds. It is bold, emotional, and very tight. An accent word in brand red highlights the main idea of your heading.
+            </p>
+
+            <!-- -- Type Hierarchy Reference Tables -- -->
+            <div class="mb-20 space-y-12">
+                
+                <!-- Display Scale Table -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-mccs-red">view_agenda</span> Display Scale</h4>
+                    <div class="overflow-x-auto pb-4">
+                        <table class="type-table min-w-[600px]">
+                            <thead>
+                                <tr>
+                                    <th class="text-slate-900 w-[20%]">Role</th>
+                                    <th class="text-slate-900 w-[40%]">Sample</th>
+                                    <th class="text-slate-900 w-[20%]">Specs</th>
+                                    <th class="text-slate-900 w-[20%]">Tailwind / CSS Equiv.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="role-name">Display 1</span></td>
+                                    <td><span class="font-black text-slate-900" style="font-size:3rem;line-height:0.9;letter-spacing:-0.05em;">Hero Anchor</span></td>
+                                    <td><span class="spec-text">clamp(40-80px) / 900 / lh 0.9</span></td>
+                                    <td><span class="spec-text">.display-1-vision</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Display 2</span></td>
+                                    <td><span class="font-black text-slate-900" style="font-size:2.5rem;line-height:0.9;letter-spacing:-0.04em;">Feature Anchor</span></td>
+                                    <td><span class="spec-text">clamp(36-60px) / 900 / lh 0.9</span></td>
+                                    <td><span class="spec-text">.display-2-vision</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Display 3</span></td>
+                                    <td><span class="font-black text-slate-900" style="font-size:2.25rem;line-height:1;letter-spacing:-0.03em;">Sub-feature</span></td>
+                                    <td><span class="spec-text">clamp(32-48px) / 900 / lh 1.0</span></td>
+                                    <td><span class="spec-text">.display-3-vision</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Display 4</span></td>
+                                    <td><span class="font-black text-slate-900" style="font-size:1.875rem;line-height:1;letter-spacing:-0.02em;">Card Feature</span></td>
+                                    <td><span class="spec-text">clamp(28-40px) / 900 / lh 1.0</span></td>
+                                    <td><span class="spec-text">.display-4-vision</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Heading Scale Table -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-mccs-red">format_h1</span> Heading Scale</h4>
+                    <div class="overflow-x-auto pb-4">
+                        <table class="type-table min-w-[600px]">
+                            <thead>
+                                <tr>
+                                    <th class="text-slate-900 w-[20%]">Role</th>
+                                    <th class="text-slate-900 w-[40%]">Sample</th>
+                                    <th class="text-slate-900 w-[20%]">Specs</th>
+                                    <th class="text-slate-900 w-[20%]">Tailwind / CSS Equiv.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="role-name">H1</span></td>
+                                    <td><span class="font-extrabold text-slate-900 text-3xl tracking-tight">Section Title</span></td>
+                                    <td><span class="spec-text">30px / 800 / tight</span></td>
+                                    <td><span class="spec-text">text-3xl font-extrabold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">H2</span></td>
+                                    <td><span class="font-bold text-slate-800 text-2xl tracking-tight">Block Title</span></td>
+                                    <td><span class="spec-text">24px / 700 / tight</span></td>
+                                    <td><span class="spec-text">text-2xl font-bold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">H3</span></td>
+                                    <td><span class="font-bold text-slate-800 text-xl tracking-tight">Sub-block Title</span></td>
+                                    <td><span class="spec-text">20px / 700 / tight</span></td>
+                                    <td><span class="spec-text">text-xl font-bold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">H4</span></td>
+                                    <td><span class="font-semibold text-slate-700 text-lg">Group Title</span></td>
+                                    <td><span class="spec-text">18px / 600</span></td>
+                                    <td><span class="spec-text">text-lg font-semibold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">H5</span></td>
+                                    <td><span class="font-semibold text-slate-700 text-base">Item Title</span></td>
+                                    <td><span class="spec-text">16px / 600</span></td>
+                                    <td><span class="spec-text">text-base font-semibold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">H6</span></td>
+                                    <td><span class="font-bold text-slate-600 text-sm uppercase tracking-wider">Micro Title</span></td>
+                                    <td><span class="spec-text">14px / 700 / uppercase</span></td>
+                                    <td><span class="spec-text">text-sm font-bold uppercase</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Body Scale Table -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-mccs-red">subject</span> Body Scale</h4>
+                    <div class="overflow-x-auto pb-4">
+                        <table class="type-table min-w-[600px]">
+                            <thead>
+                                <tr>
+                                    <th class="text-slate-900 w-[20%]">Role</th>
+                                    <th class="text-slate-900 w-[40%]">Sample</th>
+                                    <th class="text-slate-900 w-[20%]">Specs</th>
+                                    <th class="text-slate-900 w-[20%]">Tailwind / CSS Equiv.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="role-name">Lead (Deck)</span></td>
+                                    <td><span class="font-medium text-slate-700 text-xl">Introductory conviction copy.</span></td>
+                                    <td><span class="spec-text">20px / 500</span></td>
+                                    <td><span class="spec-text">text-xl font-medium</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Paragraph</span></td>
+                                    <td><span class="text-slate-600 text-base">Standard paragraph for brief descriptions.</span></td>
+                                    <td><span class="spec-text">16px / 400</span></td>
+                                    <td><span class="spec-text">text-base</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Label Scale Table -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-mccs-red">label</span> Label Scale</h4>
+                    <div class="overflow-x-auto pb-4">
+                        <table class="type-table min-w-[600px]">
+                            <thead>
+                                <tr>
+                                    <th class="text-slate-900 w-[20%]">Role</th>
+                                    <th class="text-slate-900 w-[40%]">Sample</th>
+                                    <th class="text-slate-900 w-[20%]">Specs</th>
+                                    <th class="text-slate-900 w-[20%]">Tailwind / CSS Equiv.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="role-name">Eyebrow (Kicker)</span></td>
+                                    <td><span class="font-black uppercase tracking-[0.4em] text-slate-500 text-[11px]">Category</span></td>
+                                    <td><span class="spec-text">11px / 900 / ls 0.4em</span></td>
+                                    <td><span class="spec-text">text-[11px] uppercase tracking-[0.4em]</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Small / Caption</span></td>
+                                    <td><span class="font-medium text-slate-400 text-[9px] tracking-wider">Attribution or meta text</span></td>
+                                    <td><span class="spec-text">9px / 500 / ls 0.05em</span></td>
+                                    <td><span class="spec-text">text-[9px] font-medium tracking-wider</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- -- TYPOGRAPHY LOCKUPS & COMBINATIONS -- -->
+            <div class="mb-16">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-extrabold text-slate-900">How to Group Text</h3>
+                    <p class="text-slate-500 mt-2 max-w-2xl text-sm">Here is how to combine our text sizes to build a proper page header.</p>
+                </div>
+                
+                <div class="demo-box-vision p-12 rounded-2xl flex flex-col justify-center relative overflow-hidden mb-6 pl-32">
+                    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at center, #ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+                    
+                    <!-- Annotated Stack -->
+                    <div class="relative max-w-2xl">
+                        <!-- Kicker -->
+                        <div class="relative mb-4">
+                            <span class="annotation-label top-0">Kicker<br><span class="text-[8px] font-normal text-white/50 tracking-normal">Eyebrow class</span></span>
+                            <div class="annotation-line top-1 bottom-1"></div>
+                            <p class="text-[11px] font-black uppercase tracking-[0.4em] text-white/60">Campaign 2026</p>
+                        </div>
+                        
+                        <!-- Headline -->
+                        <div class="relative mb-5">
+                            <span class="annotation-label top-2">Headline<br><span class="text-[8px] font-normal text-white/50 tracking-normal">Display 1</span></span>
+                            <div class="annotation-line top-2 bottom-2"></div>
+                            <h1 class="demo-display-1-vision text-white">Built for <span class="text-mccs-red">Strength</span></h1>
+                        </div>
+                        
+                        <!-- Deck -->
+                        <div class="relative mb-0">
+                            <span class="annotation-label top-1">Deck<br><span class="text-[8px] font-normal text-white/50 tracking-normal">Lead class</span></span>
+                            <div class="annotation-line top-1 bottom-1"></div>
+                            <p class="text-xl font-medium text-white/85 leading-relaxed">Providing enduring programs that support the readiness, resilience, and quality of life for every Marine.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-slate-900 text-xs uppercase tracking-widest mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px] text-mccs-blue">visibility</span> Use an Eyebrow
+                        </h4>
+                        <p class="text-sm text-slate-600 mb-3">The <strong>Eyebrow</strong> tells the user where they are (like "Camp Pendleton" or "Fitness &amp; Sports"). Because the eyebrow does that job, your giant Headline can stay short and punchy.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-slate-900 text-xs uppercase tracking-widest mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px] text-mccs-red">rule</span> Vision Layout Rules
+                        </h4>
+                        <ul class="text-sm text-slate-600 space-y-2 list-disc pl-4 marker:text-slate-300">
+                            <li>Keep Display headings under 4 words.</li>
+                            <li>The Lead paragraph should summarize the whole page in just 1-2 sentences.</li>
+                            <li>Don't put a bunch of long paragraphs right under a dark header. Move the user down to a light, clean section for heavy reading.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- -- Type Tester -- -->
+            <div class="tester-bar demo-box-vision p-5 md:p-6 rounded-2xl mb-12 shadow-xl border border-blue-900/30">
+                <div class="flex flex-col md:flex-row md:items-end gap-4">
+                    <div class="flex-1 w-full">
+                        <label for="vision-tester" class="text-[10px] font-bold text-white/50 uppercase tracking-widest mb-2 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[16px]">edit_document</span> Live Type Tester
+                        </label>
+                        <input id="vision-tester" type="text" placeholder="Built to Serve Marines" class="tester-input tester-input-vision w-full" autocomplete="off" maxlength="100">
+                    </div>
+                    <div class="flex items-end gap-3 w-full md:w-auto">
+                        <div class="flex-1 md:w-[140px]">
+                            <label for="vision-red" class="text-[9px] font-black uppercase tracking-[0.2em] text-white/40 mb-2 block pl-1">Accent Word</label>
+                            <input id="vision-red" type="text" placeholder="Marines" class="red-word-input-vision w-full" autocomplete="off" maxlength="40">
+                        </div>
+                        <button id="vision-reset" class="shrink-0 h-[46px] text-[10px] font-black uppercase tracking-widest text-white/50 hover:text-white transition-colors px-5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">refresh</span> Reset</button>
+                    </div>
+                </div>
+                <div class="mt-3 flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <p class="text-[10px] text-white/30 pl-1">Edit the text above to immediately update all specimens below.</p>
+                    <p id="vision-red-hint" class="red-match-hint text-mccs-red pl-1 hidden"><span class="material-symbols-outlined text-[14px]" style="vertical-align:middle;">error</span> Accent word not found in text.</p>
+                </div>
+            </div>
+
+
+            <!-- =========== TYPE SCALE ROLES =========== -->
+
+            <!-- DISPLAY ROLES -->
+            <h3 class="scale-header scale-header-dark"><span class="material-symbols-outlined text-[18px]">view_agenda</span> Display Scale</h3>
+
+            <div class="role-card">
+                <div class="role-card-header">
+                    <span class="role-card-name">Display 1 &amp; 2</span>
+                    <span class="role-badge">Hero Headings</span>
+                </div>
+                <p class="type-feeling">Massive and bold. Put this at the very top of your most important pages.</p>
+                <div class="role-card-divider-dark"></div>
+                <div class="demo-box-vision p-8 rounded-2xl mb-4 space-y-8">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-2 block">Display 1</span>
+                        <div class="demo-display-1-vision text-white" contenteditable="true" data-vprev data-placeholder="Built to Serve">Built to Serve</div>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-2 block">Display 2</span>
+                        <div class="text-5xl font-black text-white leading-[0.85] tracking-[-0.05em]" contenteditable="true" data-vprev data-placeholder="The Mission">The Mission</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HEADLINE ROLES -->
+            <h3 class="scale-header scale-header-dark"><span class="material-symbols-outlined text-[18px]">format_h1</span> Heading Scale</h3>
+
+            <div class="role-card">
+                <div class="role-card-header">
+                    <span class="role-card-name">H1 - H6</span>
+                    <span class="role-badge">Structural Headings</span>
+                </div>
+                <p class="type-feeling">Clear and easy to read. Use these to organize the different sections of your page.</p>
+                <div class="role-card-divider-dark"></div>
+                <div class="demo-box-vision p-8 rounded-2xl mb-4 space-y-6">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-1 block">H1</span>
+                        <h2 class="text-3xl font-extrabold text-white tracking-tight leading-tight" contenteditable="true" data-vprev data-placeholder="Programs That Matter">Programs That Matter</h2>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-1 block">H2</span>
+                        <h3 class="text-2xl font-bold text-white tracking-tight" contenteditable="true" data-vprev data-placeholder="Family Support">Family Support</h3>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-1 block">H3</span>
+                        <h4 class="text-xl font-bold text-white/90 tracking-tight" contenteditable="true" data-vprev data-placeholder="Counseling Services">Counseling Services</h4>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-1 block">H4</span>
+                        <h5 class="text-lg font-semibold text-white/80" contenteditable="true" data-vprev data-placeholder="Deployment Help">Deployment Help</h5>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-1 block">H5</span>
+                        <h6 class="text-base font-semibold text-white/80" contenteditable="true" data-vprev data-placeholder="Workshops">Workshops</h6>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-1 block">H6</span>
+                        <p class="text-sm font-bold uppercase tracking-wider text-white/70" contenteditable="true" data-vprev data-placeholder="Dates">Dates</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BODY ROLES -->
+            <h3 class="scale-header scale-header-dark"><span class="material-symbols-outlined text-[18px]">subject</span> Body Scale</h3>
+            
+            <div class="role-card">
+                <div class="role-card-header">
+                    <span class="role-card-name">Lead &amp; Paragraph</span>
+                    <span class="role-badge">Body Copy</span>
+                </div>
+                <div class="role-card-divider-dark mt-4"></div>
+                <div class="demo-box-vision p-8 rounded-2xl mb-4 space-y-6">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-2 block">Lead</span>
+                        <p class="text-xl font-medium text-white/85 leading-relaxed max-w-[50ch]" contenteditable="true" data-vprev data-no-accent data-placeholder="Programs that serve the whole person.">Programs that serve the whole person.</p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-2 block">Paragraph</span>
+                        <p class="text-base text-white/70 leading-relaxed max-w-[65ch]" contenteditable="true" data-vprev data-no-accent data-placeholder="MCCS provides programs that support the readiness of the total Marine force.">MCCS provides programs that support the readiness of the total Marine force.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LABEL ROLES -->
+            <h3 class="scale-header scale-header-dark"><span class="material-symbols-outlined text-[18px]">label</span> Label Scale</h3>
+
+            <div class="role-card">
+                <div class="role-card-header">
+                    <span class="role-card-name">Eyebrow &amp; Small</span>
+                    <span class="role-badge">Micro-copy</span>
+                </div>
+                <div class="role-card-divider-dark mt-4"></div>
+                <div class="demo-box-vision p-8 rounded-2xl mb-4 space-y-6">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-2 block">Eyebrow (Kicker)</span>
+                        <p class="text-[11px] font-black uppercase tracking-[0.4em] text-white/70" contenteditable="true" data-vprev data-no-accent data-placeholder="Marine Corps Community Services">Marine Corps Community Services</p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-white/30 mb-2 block">Small / Caption</span>
+                        <p class="text-xs text-white/55 italic leading-relaxed max-w-[45ch]" contenteditable="true" data-vprev data-no-accent data-placeholder='"The programs here changed everything for my family." — Sgt. M. Rivera'>&#8220;The programs here changed everything for my family.&#8221; &mdash; Sgt. M. Rivera</p>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- end content-vision tab -->
+
+
+        <!-- =======================================================
+             UTILITY TAB
+        ======================================================= -->
+        <div id="content-utility" class="tab-pane hidden pt-12">
+
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-2">Utility Typography</h2>
+            <p class="text-slate-500 mb-8 max-w-3xl leading-relaxed text-sm">
+                Utility type is built for light backgrounds. It is extremely clean and easy to read. Use this layout for directories, articles, and lists where people need to find information quickly.
+            </p>
+
+            <!-- -- Type Hierarchy Reference Tables -- -->
+            <div class="mb-20 space-y-12">
+                
+                <!-- Display Scale Table -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-mccs-red">view_agenda</span> Display Scale</h4>
+                    <div class="overflow-x-auto pb-4">
+                        <table class="type-table min-w-[600px]">
+                            <thead>
+                                <tr>
+                                    <th class="text-slate-700 w-[20%]">Role</th>
+                                    <th class="text-slate-700 w-[40%]">Sample</th>
+                                    <th class="text-slate-700 w-[20%]">Specs</th>
+                                    <th class="text-slate-700 w-[20%]">Tailwind / CSS Equiv.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="role-name">Display 1</span></td>
+                                    <td><span class="font-black text-slate-900" style="font-size:clamp(2.5rem,5vw,4.5rem);line-height:1;letter-spacing:-0.04em;">Page Hero</span></td>
+                                    <td><span class="spec-text">clamp(40&ndash;72px) / 900 / lh 1.0</span></td>
+                                    <td><span class="spec-text">.display-1</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Display 2</span></td>
+                                    <td><span class="font-black text-slate-900" style="font-size:clamp(2.25rem,4vw,3.75rem);letter-spacing:-0.03em;">Major Section</span></td>
+                                    <td><span class="spec-text">clamp(36&ndash;60px) / 900 / lh 1.0</span></td>
+                                    <td><span class="spec-text">.display-2</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Display 3</span></td>
+                                    <td><span class="font-black text-slate-900" style="font-size:clamp(2rem,3vw,3rem);letter-spacing:-0.02em;">Anchor Title</span></td>
+                                    <td><span class="spec-text">clamp(32&ndash;48px) / 900 / lh 1.1</span></td>
+                                    <td><span class="spec-text">.display-3</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Display 4</span></td>
+                                    <td><span class="font-extrabold text-slate-900" style="font-size:clamp(1.75rem,2.5vw,2.5rem);letter-spacing:-0.02em;">Feature Title</span></td>
+                                    <td><span class="spec-text">clamp(28&ndash;40px) / 800 / lh 1.1</span></td>
+                                    <td><span class="spec-text">.display-4</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Heading Scale Table -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-mccs-red">format_h1</span> Heading Scale</h4>
+                    <div class="overflow-x-auto pb-4">
+                        <table class="type-table min-w-[600px]">
+                            <thead>
+                                <tr>
+                                    <th class="text-slate-700 w-[20%]">Role</th>
+                                    <th class="text-slate-700 w-[40%]">Sample</th>
+                                    <th class="text-slate-700 w-[20%]">Specs</th>
+                                    <th class="text-slate-700 w-[20%]">Tailwind / CSS Equiv.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="role-name">H1</span></td>
+                                    <td><span class="font-extrabold text-slate-900 text-4xl tracking-tight">Article Title</span></td>
+                                    <td><span class="spec-text">36px / 800 / tight</span></td>
+                                    <td><span class="spec-text">text-4xl font-extrabold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">H2</span></td>
+                                    <td><span class="font-bold text-slate-800 text-3xl">Section Heading</span></td>
+                                    <td><span class="spec-text">30px / 700</span></td>
+                                    <td><span class="spec-text">text-3xl font-bold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">H3</span></td>
+                                    <td><span class="font-bold text-slate-800 text-2xl">Block Heading</span></td>
+                                    <td><span class="spec-text">24px / 700</span></td>
+                                    <td><span class="spec-text">text-2xl font-bold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">H4</span></td>
+                                    <td><span class="font-semibold text-slate-800 text-xl">Sub-block Heading</span></td>
+                                    <td><span class="spec-text">20px / 600</span></td>
+                                    <td><span class="spec-text">text-xl font-semibold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">H5</span></td>
+                                    <td><span class="font-semibold text-slate-700 text-lg">Group Heading</span></td>
+                                    <td><span class="spec-text">18px / 600</span></td>
+                                    <td><span class="spec-text">text-lg font-semibold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">H6</span></td>
+                                    <td><span class="font-bold text-slate-600 text-base uppercase tracking-wider">Item Heading</span></td>
+                                    <td><span class="spec-text">16px / 700 / uppercase</span></td>
+                                    <td><span class="spec-text">text-base font-bold uppercase</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Body Scale Table -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-mccs-red">subject</span> Body Scale</h4>
+                    <div class="overflow-x-auto pb-4">
+                        <table class="type-table min-w-[600px]">
+                            <thead>
+                                <tr>
+                                    <th class="text-slate-700 w-[20%]">Role</th>
+                                    <th class="text-slate-700 w-[40%]">Sample</th>
+                                    <th class="text-slate-700 w-[20%]">Specs</th>
+                                    <th class="text-slate-700 w-[20%]">Tailwind / CSS Equiv.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="role-name">Lead (Deck)</span></td>
+                                    <td><span class="font-medium text-slate-600 text-xl leading-relaxed">Primary introductory paragraph.</span></td>
+                                    <td><span class="spec-text">20px / 500 / relaxed</span></td>
+                                    <td><span class="spec-text">text-xl font-medium</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Paragraph</span></td>
+                                    <td><span class="text-slate-600 text-base leading-relaxed">Standard body copy for text passages.</span></td>
+                                    <td><span class="spec-text">16px / 400 / relaxed</span></td>
+                                    <td><span class="spec-text">text-base</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Blockquote</span></td>
+                                    <td><span class="text-slate-500 text-lg italic leading-relaxed">"Service above self, every day."</span></td>
+                                    <td><span class="spec-text">18px / 400 / italic</span></td>
+                                    <td><span class="spec-text">text-lg italic text-slate-500</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Label Scale Table -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-mccs-red">label</span> Label Scale</h4>
+                    <div class="overflow-x-auto pb-4">
+                        <table class="type-table min-w-[600px]">
+                            <thead>
+                                <tr>
+                                    <th class="text-slate-700 w-[20%]">Role</th>
+                                    <th class="text-slate-700 w-[40%]">Sample</th>
+                                    <th class="text-slate-700 w-[20%]">Specs</th>
+                                    <th class="text-slate-700 w-[20%]">Tailwind / CSS Equiv.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="role-name">Eyebrow (Kicker)</span></td>
+                                    <td><span class="font-black uppercase text-mccs-blue" style="font-size:11px;letter-spacing:0.3em;">Category</span></td>
+                                    <td><span class="spec-text">11px / 900 / ls 0.3em / blue</span></td>
+                                    <td><span class="spec-text">text-[11px] uppercase tracking-[0.3em]</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Small</span></td>
+                                    <td><span class="text-slate-500" style="font-size:0.8125rem;">Grid label, stat annotation, helper text</span></td>
+                                    <td><span class="spec-text">13px / 400</span></td>
+                                    <td><span class="spec-text">small</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="role-name">Muted / Caption</span></td>
+                                    <td><span class="text-slate-400" style="font-size:9px;font-weight:500;letter-spacing:0.04em;">Disclaimer or legal footnote text appears here</span></td>
+                                    <td><span class="spec-text">9px / 500 / muted</span></td>
+                                    <td><span class="spec-text">.text-muted</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- -- TYPOGRAPHY LOCKUPS & COMBINATIONS -- -->
+            <div class="mb-16">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-extrabold text-slate-900">How to Group Text</h3>
+                    <p class="text-slate-500 mt-2 max-w-2xl text-sm">Here is how to combine our text sizes to build a clear, readable page. Giving text room to breathe makes it much easier to scan.</p>
+                </div>
+                
+                <div class="demo-box-utility p-12 rounded-2xl flex flex-col justify-center relative overflow-hidden mb-6 pl-32">
+                    
+                    <!-- Annotated Stack -->
+                    <div class="relative max-w-3xl">
+                        <!-- Kicker -->
+                        <div class="relative mb-3">
+                            <span class="annotation-label top-0">Kicker<br><span class="text-[8px] font-normal text-slate-400 tracking-normal">Eyebrow class</span></span>
+                            <div class="annotation-line top-1 bottom-1"></div>
+                            <p class="font-black uppercase text-mccs-blue tracking-[0.3em]" style="font-size:11px;">Marine &amp; Family</p>
+                        </div>
+                        
+                        <!-- Headline -->
+                        <div class="relative mb-5">
+                            <span class="annotation-label top-2">Headline<br><span class="text-[8px] font-normal text-slate-400 tracking-normal">Display 2</span></span>
+                            <div class="annotation-line top-2 bottom-2"></div>
+                            <h1 class="demo-display-2 text-slate-900">Family Support Services</h1>
+                        </div>
+                        
+                        <!-- Deck -->
+                        <div class="relative mb-8">
+                            <span class="annotation-label top-1">Deck<br><span class="text-[8px] font-normal text-slate-400 tracking-normal">Lead class</span></span>
+                            <div class="annotation-line top-1 bottom-1"></div>
+                            <p class="text-xl font-medium text-slate-600 leading-relaxed max-w-[60ch]">Providing essential resources, counseling, and community integration to ensure Marine families thrive during and after their service.</p>
+                        </div>
+
+                        <!-- Body Section -->
+                        <div class="relative border-t border-slate-200 pt-8">
+                            <span class="annotation-label top-8">Sub-Block<br><span class="text-[8px] font-normal text-slate-400 tracking-normal">H3 + Paragraph</span></span>
+                            <div class="annotation-line top-9 bottom-4"></div>
+                            
+                            <h3 class="text-2xl font-bold text-slate-800 tracking-tight mb-3">Available Programs</h3>
+                            <p class="text-base text-slate-600 leading-relaxed max-w-[65ch] mb-4">Marine Corps Community Services enriches the lives of active duty Marines and their families by providing comprehensive care that supports both the quality of life and readiness of the total Marine force.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-slate-900 text-xs uppercase tracking-widest mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px] text-mccs-blue">visibility</span> Use a Lead Paragraph
+                        </h4>
+                        <p class="text-sm text-slate-600 mb-3">The <strong>Lead</strong> paragraph summarizes the whole page in 1 or 2 sentences. This helps users quickly figure out if they want to scroll down into the details.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                        <h4 class="font-bold text-slate-900 text-xs uppercase tracking-widest mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px] text-mccs-red">rule</span> Utility Layout Rules
+                        </h4>
+                        <ul class="text-sm text-slate-600 space-y-2 list-disc pl-4 marker:text-slate-300">
+                            <li><strong>Provide relief:</strong> Use a divider line (like an <code>&lt;hr&gt;</code>) or plenty of blank space to separate your header from your main body text.</li>
+                            <li><strong>Limit line length:</strong> Never let a standard paragraph stretch all the way across a desktop monitor. Restrict it (like using <code>max-w-[65ch]</code>) so it's comfortable to read.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- -- Type Tester -- -->
+            <div class="tester-bar demo-box-utility p-5 md:p-6 rounded-2xl mb-12 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-end gap-4">
+                    <div class="flex-1 w-full">
+                        <label for="utility-tester" class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[16px]">edit_document</span> Live Type Tester
+                        </label>
+                        <input id="utility-tester" type="text" placeholder="Marine Corps Family Services" class="tester-input tester-input-utility w-full" autocomplete="off" maxlength="100">
+                    </div>
+                    <div class="flex items-end gap-3 w-full md:w-auto">
+                        <div class="flex-1 md:w-[140px]">
+                            <label for="utility-red" class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2 block pl-1">Accent Word</label>
+                            <input id="utility-red" type="text" placeholder="Family" class="red-word-input-utility w-full" autocomplete="off" maxlength="40">
+                        </div>
+                        <button id="utility-reset" class="shrink-0 h-[46px] text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-800 transition-colors px-5 rounded-xl bg-slate-200/50 hover:bg-slate-200 border border-slate-300 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">refresh</span> Reset</button>
+                    </div>
+                </div>
+                <div class="mt-3 flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <p class="text-[10px] text-slate-400 pl-1">Edit the text above to immediately update all specimens below.</p>
+                    <p id="utility-red-hint" class="red-match-hint text-mccs-red pl-1 hidden"><span class="material-symbols-outlined text-[14px]" style="vertical-align:middle;">error</span> Accent word not found in text.</p>
+                </div>
+            </div>
+
+
+            <!-- =========== TYPE SCALE ROLES =========== -->
+
+            <!-- DISPLAY ROLES -->
+            <h3 class="scale-header"><span class="material-symbols-outlined text-[18px]">view_agenda</span> Display Scale</h3>
+            
+            <div class="role-card">
+                <div class="role-card-header">
+                    <span class="role-card-name">Display 1-4</span>
+                    <span class="role-badge">Fluid Headers</span>
+                </div>
+                <div class="role-card-divider mt-4"></div>
+                <div class="demo-box-utility p-8 rounded-2xl mb-4 space-y-8">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-2 block">Display 1</span>
+                        <div class="demo-display-1 text-slate-900" contenteditable="true" data-uprev data-placeholder="Display Level 1">Display Level 1</div>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-2 block">Display 2</span>
+                        <div class="demo-display-2 text-slate-900" contenteditable="true" data-uprev data-placeholder="Display Level 2">Display Level 2</div>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-2 block">Display 3</span>
+                        <div class="demo-display-3 text-slate-900" contenteditable="true" data-uprev data-placeholder="Display Level 3">Display Level 3</div>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-2 block">Display 4</span>
+                        <div class="demo-display-4 text-slate-900" contenteditable="true" data-uprev data-placeholder="Display Level 4">Display Level 4</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HEADLINE ROLES -->
+            <h3 class="scale-header"><span class="material-symbols-outlined text-[18px]">format_h1</span> Heading Scale</h3>
+
+            <div class="role-card">
+                <div class="role-card-header">
+                    <span class="role-card-name">H1 - H6</span>
+                    <span class="role-badge">Structural Map</span>
+                </div>
+                <div class="role-card-divider mt-4"></div>
+                <div class="demo-box-utility p-8 rounded-2xl mb-4 space-y-6">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-1 block">H1</span>
+                        <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight" contenteditable="true" data-uprev data-placeholder="Heading Level 1">Heading Level 1</h1>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-1 block">H2</span>
+                        <h2 class="text-3xl font-bold text-slate-800 tracking-tight" contenteditable="true" data-uprev data-placeholder="Heading Level 2">Heading Level 2</h2>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-1 block">H3</span>
+                        <h3 class="text-2xl font-bold text-slate-800 tracking-tight" contenteditable="true" data-uprev data-placeholder="Heading Level 3">Heading Level 3</h3>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-1 block">H4</span>
+                        <h4 class="text-xl font-semibold text-slate-800" contenteditable="true" data-uprev data-placeholder="Heading Level 4">Heading Level 4</h4>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-1 block">H5</span>
+                        <h5 class="text-lg font-semibold text-slate-700" contenteditable="true" data-uprev data-placeholder="Heading Level 5">Heading Level 5</h5>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-1 block">H6</span>
+                        <h6 class="text-base font-bold text-slate-600 uppercase tracking-wider" contenteditable="true" data-uprev data-placeholder="Heading Level 6">Heading Level 6</h6>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BODY ROLES -->
+            <h3 class="scale-header"><span class="material-symbols-outlined text-[18px]">subject</span> Body Scale</h3>
+
+            <div class="role-card">
+                <div class="role-card-header">
+                    <span class="role-card-name">Lead &amp; Paragraph</span>
+                    <span class="role-badge">Body Copy</span>
+                </div>
+                <div class="role-card-divider mt-4"></div>
+                <div class="demo-box-utility p-8 rounded-2xl mb-4 space-y-6">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-2 block">Lead (Deck)</span>
+                        <p class="text-xl font-medium text-slate-600 leading-relaxed max-w-[60ch]" contenteditable="true" data-uprev data-no-accent data-placeholder="MCCS Child Development Centers provide quality care for children six weeks to five years old.">MCCS Child Development Centers provide quality care for children six weeks to five years old.</p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 mb-2 block">Paragraph</span>
+                        <p class="text-base text-slate-600 leading-relaxed max-w-[65ch]" contenteditable="true" data-uprev data-no-accent data-placeholder="Marine Corps Community Services enriches the lives of active duty Marines and their families by providing programs and services that support both the quality of life and the readiness of the total Marine.">Marine Corps Community Services enriches the lives of active duty Marines and their families by providing programs and services that support both the quality of life and the readiness of the total Marine.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- -- INLINE ELEMENTS & LISTS -- -->
+            <h3 class="scale-header"><span class="material-symbols-outlined text-[18px]">format_list_bulleted</span> Inline Elements &amp; Lists</h3>
+            <p class="text-sm text-slate-500 mb-8 max-w-2xl">Use these styles for standard formatting within text blocks or lists.</p>
+
+            <div class="demo-box-utility p-8 rounded-2xl mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    
+                    <!-- Inline Elements -->
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4">Text Formatting</h4>
+                        <p class="text-base text-slate-600 leading-relaxed mb-3">You can use the <mark class="bg-yellow-200 px-1 rounded">mark tag</mark> to highlight text.</p>
+                        <p class="text-base text-slate-600 leading-relaxed mb-3"><del class="text-slate-400">This line of text shows deleted information.</del></p>
+                        <p class="text-base text-slate-600 leading-relaxed mb-3"><u class="decoration-slate-400 underline-offset-4">This text is underlined.</u></p>
+                        <p class="text-base text-slate-600 leading-relaxed mb-3"><small class="text-sm text-slate-500">This line of text acts as fine print.</small></p>
+                        <p class="text-base text-slate-600 leading-relaxed mb-3"><strong>This is bold text.</strong></p>
+                        <p class="text-base text-slate-600 leading-relaxed mb-3"><em>This is italicized text.</em></p>
+                        <p class="text-base text-slate-600 leading-relaxed">Here is a standard <a href="#" class="text-mccs-blue font-bold underline decoration-2 decoration-mccs-red/30 hover:decoration-mccs-red transition-all underline-offset-4">inline link</a> in a paragraph.</p>
+                    </div>
+
+                    <!-- Lists -->
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4">Lists</h4>
+                        
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Bulleted List</p>
+                        <ul class="list-disc list-outside pl-5 mb-6 text-slate-600 space-y-1">
+                            <li>Comprehensive behavioral health</li>
+                            <li>Exceptional family member programs</li>
+                            <li>
+                                Semper Fit athletic facilities
+                                <ul class="list-outside pl-5 mt-1 space-y-1 text-slate-500 text-sm" style="list-style-type:circle;">
+                                    <li>Aquatics centers</li>
+                                    <li>Intramural sports</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Unstyled List</p>
+                        <ul class="list-none p-0 mb-6 text-slate-600 space-y-2 border-l-2 border-slate-200 pl-4">
+                            <li><span class="font-bold text-slate-800">Step 1:</span> Register online</li>
+                            <li><span class="font-bold text-slate-800">Step 2:</span> Verify DEERS enrollment</li>
+                            <li><span class="font-bold text-slate-800">Step 3:</span> Attend orientation</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+        </div><!-- end content-utility tab -->
+
+        </div><!-- end tabs-container -->
+
+    </section>
+</main>
+
+<script>
+    function toggleSgMenu() {
+        const sidebar = document.getElementById('sg-sidebar');
+        const overlay = document.querySelector('.sg-overlay');
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('open');
+    }
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // -- Documentation Tabs --
+        const tabBtns  = document.querySelectorAll('.document-tab');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => {
+                    b.classList.remove('border-mccs-red', 'text-slate-900', 'active-tab');
+                    b.classList.add('border-transparent', 'text-slate-500');
+                });
+                btn.classList.remove('border-transparent', 'text-slate-500');
+                btn.classList.add('border-mccs-red', 'text-slate-900', 'active-tab');
+
+                tabPanes.forEach(pane => {
+                    pane.classList.remove('block');
+                    pane.classList.add('hidden');
+                });
+
+                const target = btn.id === 'btn-tab-vision' ? 'content-vision' : 'content-utility';
+                document.getElementById(target).classList.replace('hidden', 'block');
+            });
+        });
+
+        // -- Build HTML with red accent word --
+        function buildHTML(text, redWord, allowAccent = true) {
+            if (!text) return '';
+            if (!allowAccent || !redWord || !text.includes(redWord)) return escapeHTML(text);
+            const parts = text.split(redWord);
+            return parts.map(p => escapeHTML(p)).join(
+                '<span style="color:#c8102e;font-style:normal">' + escapeHTML(redWord) + '</span>'
+            );
+        }
+        function escapeHTML(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // -- Vision Dual Tester --
+        const visionIn    = document.getElementById('vision-tester');
+        const visionRed   = document.getElementById('vision-red');
+        const visionHint  = document.getElementById('vision-red-hint');
+        const visionReset = document.getElementById('vision-reset');
+
+        function updateVision() {
+            const txt     = visionIn ? visionIn.value : '';
+            const redWord = visionRed ? visionRed.value.trim() : '';
+            const hasRed  = redWord && txt.includes(redWord);
+
+            if (visionHint) {
+                if (redWord && !hasRed) {
+                    visionHint.classList.remove('hidden');
+                } else {
+                    visionHint.classList.add('hidden');
+                }
+            }
+
+            document.querySelectorAll('[data-vprev]').forEach(el => {
+                const allowAccent = !el.hasAttribute('data-no-accent');
+                el.innerHTML = buildHTML(txt, redWord, allowAccent);
+            });
+        }
+
+        visionIn?.addEventListener('input', updateVision);
+        visionRed?.addEventListener('input', updateVision);
+        visionReset?.addEventListener('click', () => {
+            if (visionIn)  visionIn.value  = '';
+            if (visionRed) visionRed.value = '';
+            if (visionHint) visionHint.classList.add('hidden');
+            document.querySelectorAll('[data-vprev]').forEach(el => { el.innerHTML = ''; });
+            visionIn?.focus();
+        });
+
+        // -- Utility Dual Tester --
+        const utilIn    = document.getElementById('utility-tester');
+        const utilRed   = document.getElementById('utility-red');
+        const utilHint  = document.getElementById('utility-red-hint');
+        const utilReset = document.getElementById('utility-reset');
+
+        function updateUtility() {
+            const txt     = utilIn ? utilIn.value : '';
+            const redWord = utilRed ? utilRed.value.trim() : '';
+            const hasRed  = redWord && txt.includes(redWord);
+
+            if (utilHint) {
+                if (redWord && !hasRed) {
+                    utilHint.classList.remove('hidden');
+                } else {
+                    utilHint.classList.add('hidden');
+                }
+            }
+
+            document.querySelectorAll('[data-uprev]').forEach(el => {
+                const allowAccent = !el.hasAttribute('data-no-accent');
+                el.innerHTML = buildHTML(txt, redWord, allowAccent);
+            });
+        }
+
+        utilIn?.addEventListener('input', updateUtility);
+        utilRed?.addEventListener('input', updateUtility);
+        utilReset?.addEventListener('click', () => {
+            if (utilIn)  utilIn.value  = '';
+            if (utilRed) utilRed.value = '';
+            if (utilHint) utilHint.classList.add('hidden');
+            document.querySelectorAll('[data-uprev]').forEach(el => { el.innerHTML = ''; });
+            utilIn?.focus();
+        });
+
+    });
+</script>
+</body>
+</html>

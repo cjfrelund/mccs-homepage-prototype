@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCCS Hawaii — Design System & Style Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    colors: {
+                        'mccs-red':       '#b91c1c',
+                        'mccs-blue':      '#1e3a8a',
+                        'military-gold':  '#d97706',
+                        'family-gold':    '#C9A227'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Production stylesheet -->
+    <link rel="stylesheet" href="../styles.css">
+
+    <style>
+        /* ── Styleguide-only chrome ─────────────────────────────────── */
+        * { box-sizing: border-box; }
+
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Sticky sidebar nav */
+        #sg-sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 220px;
+            height: 100vh;
+            overflow-y: auto;
+            background: #0f1f3d;
+            padding: 1.5rem 1rem;
+            z-index: 200;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(185,28,28,0.5) transparent;
+        }
+        #sg-sidebar a {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.45);
+            padding: 0.35rem 0.6rem;
+            border-radius: 0.3rem;
+            text-decoration: none;
+            transition: color 0.15s, background 0.15s;
+        }
+        #sg-sidebar a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+        #sg-sidebar .sg-section-head {
+            font-size: 0.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: rgba(255,255,255,0.2);
+            padding: 1rem 0.6rem 0.3rem;
+            pointer-events: none;
+        }
+        #sg-sidebar .sg-active { color: #fff; background: rgba(185,28,28,0.3); }
+
+        #sg-main {
+            margin-left: 220px;
+            padding: 2rem 2.5rem 6rem;
+            max-width: 1200px;
+        }
+
+        /* Section anchors with scroll padding */
+        .sg-section {
+            scroll-margin-top: 2rem;
+            padding-top: 3rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 3rem;
+        }
+        .sg-section:first-of-type { border-top: none; margin-top: 0; }
+
+        /* Section label */
+        .sg-label {
+            font-size: 0.65rem;
+            font-weight: 900;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #b91c1c;
+            margin-bottom: 0.4rem;
+        }
+        .sg-title {
+            font-size: 1.75rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+            line-height: 1;
+        }
+        .sg-desc {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.6;
+            max-width: 70ch;
+            margin-bottom: 2rem;
+        }
+
+        /* Subsection */
+        .sg-sub { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.15em; color: #64748b; margin: 2rem 0 0.75rem; }
+
+        /* Swatch grid */
+        .sg-swatches { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .sg-swatch {
+            display: flex; flex-direction: column; align-items: center;
+            gap: 0.5rem; min-width: 90px;
+        }
+        .sg-swatch-color {
+            width: 72px; height: 72px;
+            border-radius: 1rem;
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .sg-swatch-name { font-size: 0.65rem; font-weight: 800; text-align: center; color: #334155; }
+        .sg-swatch-hex  { font-size: 0.6rem; color: #94a3b8; font-family: monospace; text-align: center; }
+
+        /* Token table */
+        .sg-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .sg-table th { text-align: left; font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: #94a3b8; padding: 0.4rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+        .sg-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        .sg-table tr:last-child td { border-bottom: none; }
+        .sg-table code { font-family: monospace; font-size: 0.75rem; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 0.25rem; color: #334155; }
+
+        /* Live-render box */
+        .sg-preview {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .sg-preview-dark {
+            background: #0b1220;
+            border: 1px solid #1e293b;
+            border-radius: 1rem;
+            padding: 2rem 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .sg-preview-grey {
+            background: #f1f4f8;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Missing badge */
+        .sg-missing {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: #fef3c7; border: 1px solid #fbbf24;
+            color: #92400e; font-size: 0.7rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            padding: 0.25rem 0.6rem; border-radius: 9999px;
+        }
+        .sg-missing::before { content: '⚠'; }
+
+        /* Done badge */
+        .sg-done {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: #dcfce7; border: 1px solid #86efac;
+            color: #166534; font-size: 0.7rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            padding: 0.25rem 0.6rem; border-radius: 9999px;
+        }
+        .sg-done::before { content: '✓'; }
+
+        /* Gap callout box */
+        .sg-gap-box {
+            background: #fffbeb; border-left: 3px solid #f59e0b;
+            border-radius: 0 0.5rem 0.5rem 0;
+            padding: 0.75rem 1rem;
+            font-size: 0.8rem; color: #78350f; line-height: 1.6;
+            margin: 0.75rem 0;
+        }
+        .sg-gap-box strong { color: #92400e; }
+
+        /* Icon demo row */
+        .sg-icon-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+        .sg-icon-tile { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+        .sg-icon-tile span.label { font-size: 0.6rem; font-weight: 700; color: #94a3b8; white-space: nowrap; }
+
+        /* Animation preview */
+        @keyframes sg-spin { to { transform: rotate(360deg); } }
+
+        /* Menu Drawer & Top Bar Styles */
+        .sg-top-bar {
+            display: none;
+            background: #0f1f3d;
+            padding: 1rem;
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 150;
+            color: white;
+            align-items: center;
+        }
+        .sg-menu-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        .sg-overlay {
+            display: none;
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 190;
+        }
+        .sg-overlay.active { display: block; }
+
+        @media (max-width: 1024px) {
+            .sg-top-bar { display: flex; }
+            #sg-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                box-shadow: 4px 0 20px rgba(0,0,0,0.5);
+            }
+            #sg-sidebar.active {
+                transform: translateX(0);
+            }
+            #sg-main { margin-left: 0; padding-top: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navigation Bar (Mobile) -->
+<div class="sg-top-bar">
+    <button class="sg-menu-btn" onclick="toggleSgMenu()" aria-label="Toggle Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <span style="font-size:1rem;font-weight:800;letter-spacing:0.05em;">Meridian Design System</span>
+</div>
+
+<!-- Overlay -->
+<div class="sg-overlay" onclick="toggleSgMenu()"></div>
+
+<!-- ============================================================
+     SIDEBAR
+============================================================ -->
+<nav id="sg-sidebar" aria-label="Style Guide Navigation">
+    <p style="font-size:0.7rem;font-weight:900;text-transform:uppercase;letter-spacing:0.15em;color:#fff;margin-bottom:1.5rem;line-height:1.2;">Meridian<br><span style="color:rgba(255,255,255,0.35);font-weight:700;">Design System</span></p>
+
+    <span class="sg-section-head">Overview</span>
+    <a href="design-system-intro.html">Introduction</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="components.html">Components</a>
+
+    <span class="sg-section-head">Design Guide</span>
+    <a href="styleguide.html" class="sg-active">Full Style Guide</a>
+
+    <span class="sg-section-head">Foundation</span>
+    <a href="#sg-brand">Brand Colors</a>
+    <a href="#sg-surface">Surface Colors</a>
+    <a href="#sg-typography">Typography</a>
+    <a href="#sg-icons">Icon System</a>
+    <a href="#sg-spacing">Spacing &amp; Layout</a>
+    <a href="#sg-motion">Motion &amp; Timing</a>
+    <a href="#sg-zindex">Z-Index Stack</a>
+
+    <span class="sg-section-head">Components</span>
+    <a href="#sg-buttons">Buttons</a>
+    <a href="#sg-cards-neumorphic">Cards — Neumorphic</a>
+    <a href="#sg-cards-flat">Cards — Flat</a>
+    <a href="#sg-nav">Navigation Bar</a>
+    <a href="#sg-eyebrow">Section Eyebrows</a>
+    <a href="#sg-forms">Form Elements</a>
+    <a href="#sg-checkboxes">Checkboxes &amp; Tooltip</a>
+    <a href="#sg-carousel">Promo Carousel</a>
+    <a href="#sg-drawer">Events Drawer</a>
+    <a href="#sg-map">Map &amp; Location List</a>
+    <a href="#sg-modal">Directory Modal</a>
+    <a href="#sg-gold">Metallic Gold Text</a>
+    <a href="#sg-skeleton">Loading Skeleton</a>
+
+    <span class="sg-section-head">Sections / Pages</span>
+    <a href="#sg-hero">Hero Variants</a>
+    <a href="#sg-vision">Vision Sections</a>
+    <a href="#sg-sponsors">Sponsor Strip</a>
+    <a href="#sg-newsletter">Newsletter Strip</a>
+
+    <span class="sg-section-head">Gaps &amp; Missing</span>
+    <a href="#sg-gaps">All Identified Gaps</a>
+</nav>
+
+<!-- ============================================================
+     MAIN CONTENT
+============================================================ -->
+<main id="sg-main">
+
+    <!-- HEADER -->
+    <div style="padding-bottom:2rem; border-bottom:1px solid #e2e8f0; margin-bottom:1rem;">
+        <p class="sg-label">MCCS Hawaii — Prototype 01</p>
+        <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-0.04em;color:#0f172a;line-height:1;margin-bottom:0.5rem;">Design System<br>Style Guide</h1>
+        <p style="font-size:0.85rem;color:#64748b;max-width:60ch;">Extracted from <code style="font-size:0.8rem;background:#f1f5f9;padding:0.1rem 0.4rem;border-radius:0.25rem;">home-page-11-prototype.html</code> and <code style="font-size:0.8rem;background:#f1f5f9;padding:0.1rem 0.4rem;border-radius:0.25rem;">styles.css</code>. All rendered examples use the production stylesheet. Gaps and missing elements are flagged inline and summarised in the final section.</p>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════
+         BRAND COLORS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-brand" class="sg-section">
+        <p class="sg-label">Foundation</p>
+        <h2 class="sg-title">Brand Colors</h2>
+        <p class="sg-desc">Core palette. Defined as Tailwind custom colors in the page's inline Tailwind config and referenced throughout as Tailwind utilities <em>and</em> raw hex values.</p>
+
+        <div class="sg-swatches">
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#b91c1c;"></div>
+                <span class="sg-swatch-name">MCCS Red</span>
+                <span class="sg-swatch-hex">#b91c1c</span>
+                <span class="sg-swatch-hex">mccs-red</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#8b0000;"></div>
+                <span class="sg-swatch-name">Red Hover</span>
+                <span class="sg-swatch-hex">#8b0000</span>
+                <span class="sg-swatch-hex">hover only</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#7f1212;"></div>
+                <span class="sg-swatch-name">Red Active</span>
+                <span class="sg-swatch-hex">#7f1212</span>
+                <span class="sg-swatch-hex">active/dark</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#1e3a8a;"></div>
+                <span class="sg-swatch-name">MCCS Blue</span>
+                <span class="sg-swatch-hex">#1e3a8a</span>
+                <span class="sg-swatch-hex">mccs-blue</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#d97706;"></div>
+                <span class="sg-swatch-name">Military Gold</span>
+                <span class="sg-swatch-hex">#d97706</span>
+                <span class="sg-swatch-hex">military-gold</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#C9A227;"></div>
+                <span class="sg-swatch-name">Family Gold</span>
+                <span class="sg-swatch-hex">#C9A227</span>
+                <span class="sg-swatch-hex">family-gold</span>
+            </div>
+        </div>
+
+        <p class="sg-sub">Dark Backgrounds</p>
+        <div class="sg-swatches">
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#0f1f3d;"></div>
+                <span class="sg-swatch-name">Navy</span>
+                <span class="sg-swatch-hex">#0f1f3d</span>
+                <span class="sg-swatch-hex">hero/newsletter</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#0b1220;"></div>
+                <span class="sg-swatch-name">Dark Navy</span>
+                <span class="sg-swatch-hex">#0b1220</span>
+                <span class="sg-swatch-hex">dark mode hero</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#081021;"></div>
+                <span class="sg-swatch-name">Deepest Navy</span>
+                <span class="sg-swatch-hex">#081021</span>
+                <span class="sg-swatch-hex">hero gradient</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#0b1428;"></div>
+                <span class="sg-swatch-name">Vision Bg</span>
+                <span class="sg-swatch-hex">#0b1428</span>
+                <span class="sg-swatch-hex">feature sections</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#1e3a5f;"></div>
+                <span class="sg-swatch-name">Tooltip Bg</span>
+                <span class="sg-swatch-hex">#1e3a5f</span>
+                <span class="sg-swatch-hex">nl-tooltip-box</span>
+            </div>
+        </div>
+
+        <div class="sg-gap-box mt-4">
+            <strong>Gap:</strong> Red and Blue have documented hover/active states, but Gold colors don't have corresponding hover/active tokens defined. Any future buttons or interactive elements using gold will need these specified.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SURFACE COLORS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-surface" class="sg-section">
+        <p class="sg-label">Foundation</p>
+        <h2 class="sg-title">Surface Colors</h2>
+        <p class="sg-desc">Neumorphic light surfaces and flat/card backgrounds used throughout the page. All neumorphic styling is built on a specific <strong>#f1f4f8</strong> mid-tone — the shadows must be calibrated to this exact value.</p>
+
+        <div class="sg-swatches">
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#f1f4f8; border:1px solid #e2e8f0;"></div>
+                <span class="sg-swatch-name">Neumorphic Base</span>
+                <span class="sg-swatch-hex">#f1f4f8</span>
+                <span class="sg-swatch-hex">cards, list items</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#f4f7fb; border:1px solid #e2e8f0;"></div>
+                <span class="sg-swatch-name">Neumorphic Hover</span>
+                <span class="sg-swatch-hex">#f4f7fb</span>
+                <span class="sg-swatch-hex">hover state</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#edf0f5; border:1px solid #e2e8f0;"></div>
+                <span class="sg-swatch-name">Neumorphic Pressed</span>
+                <span class="sg-swatch-hex">#edf0f5</span>
+                <span class="sg-swatch-hex">active/inset</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#f6f8fb; border:1px solid #e2e8f0;"></div>
+                <span class="sg-swatch-name">Services bg</span>
+                <span class="sg-swatch-hex">#f6f8fb</span>
+                <span class="sg-swatch-hex">services section</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#ffffff; border:1px solid #e2e8f0;"></div>
+                <span class="sg-swatch-name">White</span>
+                <span class="sg-swatch-hex">#ffffff</span>
+                <span class="sg-swatch-hex">flat cards</span>
+            </div>
+            <div class="sg-swatch">
+                <div class="sg-swatch-color" style="background:#dbe4f0; border:1px solid #e2e8f0;"></div>
+                <span class="sg-swatch-name">Border</span>
+                <span class="sg-swatch-hex">#dbe4f0</span>
+                <span class="sg-swatch-hex">card borders</span>
+            </div>
+        </div>
+
+        <p class="sg-sub">Neumorphic Shadow Tokens</p>
+        <p style="font-size:0.8rem;color:#475569;margin-bottom:1rem;">The neumorphic shadow effect requires a specific dark shadow <code style="font-family:monospace;font-size:0.75rem;background:#f1f5f9;padding:0.1rem 0.35rem;border-radius:0.25rem;">rgba(174,183,196,…)</code> and light shadow <code style="font-family:monospace;font-size:0.75rem;background:#f1f5f9;padding:0.1rem 0.35rem;border-radius:0.25rem;">rgba(255,255,255,…)</code> pair. These are not defined as CSS custom properties — they are hardcoded in each class.</p>
+        <table class="sg-table">
+            <thead><tr><th>State</th><th>Shadow value</th></tr></thead>
+            <tbody>
+                <tr><td>Resting (raised)</td><td><code>4px 4px 10px rgba(174,183,196,.50), -4px -4px 10px rgba(255,255,255,.95)</code></td></tr>
+                <tr><td>Hover (more raised)</td><td><code>8px 8px 18px rgba(174,183,196,.66), -8px -8px 18px rgba(255,255,255,1)</code></td></tr>
+                <tr><td>Active (pressed in)</td><td><code>inset 4px 4px 10px rgba(174,183,196,.58), inset -3px -3px 8px rgba(255,255,255,.80)</code></td></tr>
+            </tbody>
+        </table>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> These shadow values are duplicated verbatim across 6+ classes (.news-feed-card, .quick-access-card, .services-location-item, .services-map-stage, .loc-filter-btn, .dir-open-btn). Consider promoting them to CSS custom properties (e.g. <code>--shadow-raised</code>, <code>--shadow-hover</code>, <code>--shadow-inset</code>) so they can be updated in one place.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         TYPOGRAPHY
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-typography" class="sg-section">
+        <p class="sg-label">Foundation</p>
+        <h2 class="sg-title">Typography</h2>
+        <p class="sg-desc">Single typeface throughout: <strong>Manrope</strong> (Google Fonts), weights 400 / 500 / 700 / 800. The hero and section headings use fluid <code>clamp()</code> sizing.</p>
+
+        <div class="sg-preview" style="padding:2.5rem 2rem;">
+            <!-- Hero heading -->
+            <p class="sg-sub" style="margin-top:0;">Hero Heading — .hero-heading</p>
+            <p class="hero-heading" style="color:#0f172a;margin:0 0 2rem;">The Quality<br>of <span style="color:#b91c1c;">Life</span></p>
+
+            <!-- Section heading -->
+            <p class="sg-sub">Section Heading — .marine-feature-title</p>
+            <p class="marine-feature-title" style="color:#0f172a;margin:0 0 2rem;">The Fit-to-Fight<br><span style="color:#b91c1c;">Marine</span></p>
+
+            <!-- Hero subheading -->
+            <p class="sg-sub">Hero Subheading — .hero-subheading</p>
+            <p class="hero-subheading" style="color:#475569;margin:0 0 2rem;">Programs and Services for the Home &amp; in the Field.</p>
+
+            <!-- Body text scale -->
+            <p class="sg-sub">Body Scale</p>
+            <table class="sg-table" style="margin-bottom:1.5rem;">
+                <thead><tr><th>Role</th><th>Classes / Value</th><th>Preview</th></tr></thead>
+                <tbody>
+                    <tr><td>Body (default)</td><td><code>font-medium text-base</code> / 16px</td><td style="font-family:'Manrope',sans-serif;font-weight:500;">The base body copy used in feature sections.</td></tr>
+                    <tr><td>Body large</td><td><code>text-xl md:text-2xl font-medium leading-relaxed</code></td><td style="font-family:'Manrope',sans-serif;font-weight:500;font-size:1.25rem;line-height:1.7;">Intro paragraph copy in vision sections.</td></tr>
+                    <tr><td>Small body</td><td><code>text-sm</code> / 14px</td><td style="font-family:'Manrope',sans-serif;font-size:0.875rem;">Supplementary description text, card teasers.</td></tr>
+                    <tr><td>Caption / meta</td><td><code>text-xs font-bold</code> / 12px</td><td style="font-family:'Manrope',sans-serif;font-size:0.75rem;font-weight:700;">Category tags, dates, bylines.</td></tr>
+                    <tr><td>Micro label</td><td><code>text-[10px] font-black uppercase tracking-widest</code></td><td style="font-family:'Manrope',sans-serif;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;">NAV LINKS, FILTER PILLS</td></tr>
+                    <tr><td>Eyebrow label</td><td><code>text-[11px] font-black uppercase tracking-[0.4em]</code></td><td style="font-family:'Manrope',sans-serif;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.4em;">SECTION EYEBROW</td></tr>
+                    <tr><td>Section number</td><td><code>text-[10px] font-black text-white/30</code></td><td style="font-family:'Manrope',sans-serif;font-size:10px;font-weight:900;color:#94a3b8;">01</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> No defined heading hierarchy (h2, h3, h4) with explicit rules. Section headings are created via inline styles or ad-hoc Tailwind utilities rather than semantic CSS classes, making reuse inconsistent. Recommend defining <code>.sg-h2</code>, <code>.sg-h3</code>, <code>.sg-h4</code> classes with the fluid clamp values.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> Line-height is inconsistent — hero uses <code>line-height: 0.9</code>, section titles use <code>0.95</code>, body text uses <code>leading-relaxed</code> (1.625). A typographic scale token for line-heights is missing.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         ICON SYSTEM
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-icons" class="sg-section">
+        <p class="sg-label">Foundation</p>
+        <h2 class="sg-title">Icon System</h2>
+        <p class="sg-desc">All icons use <strong>Material Symbols Outlined</strong> (Google Fonts variable font). The base CSS class sets default variation axes. Individual icons override via inline <code>font-variation-settings</code> and <code>font-size</code>.</p>
+
+        <div class="sg-preview">
+            <p class="sg-sub" style="margin-top:0;">Base CSS class — <code>.material-symbols-outlined</code></p>
+            <pre style="font-size:0.75rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;margin-bottom:1.5rem;overflow-x:auto;"><code>.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    font-size: 1.4rem;
+    line-height: 1;
+}</code></pre>
+
+            <p class="sg-sub">Variation Presets used in codebase</p>
+            <table class="sg-table" style="margin-bottom:1.5rem;">
+                <thead><tr><th>Use case</th><th>font-variation-settings</th><th>font-size</th></tr></thead>
+                <tbody>
+                    <tr><td>Filled bold (buttons, CTAs)</td><td><code>'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20</code></td><td><code>0.85–1.15rem</code></td></tr>
+                    <tr><td>Filled medium (decorative)</td><td><code>'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 20</code></td><td><code>1.15–1.3rem</code></td></tr>
+                    <tr><td>Outline medium (default nav)</td><td><code>'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24</code></td><td><code>1.4rem (CSS default)</code></td></tr>
+                    <tr><td>Outline bold (inline body)</td><td><code>'FILL' 0,'wght' 700,'GRAD' 0,'opsz' 20</code></td><td><code>0.8–1rem</code></td></tr>
+                    <tr><td>Mini (tag arrows, list)</td><td><code>default</code></td><td><code>text-sm / 0.85rem</code></td></tr>
+                </tbody>
+            </table>
+
+            <p class="sg-sub">Icons in use</p>
+            <div class="sg-icon-row">
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">calendar_month</span><span class="label">calendar_month</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">mark_email_read</span><span class="label">mark_email_read</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 20;font-size:1.4rem;">fitness_center</span><span class="label">fitness_center</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 20;font-size:1.4rem;">family_restroom</span><span class="label">family_restroom</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 20;font-size:1.4rem;">groups</span><span class="label">groups</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">bolt</span><span class="label">bolt</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">location_on</span><span class="label">location_on</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">schedule</span><span class="label">schedule</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">local_offer</span><span class="label">local_offer</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 20;font-size:1.4rem;">arrow_back</span><span class="label">arrow_back</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 20;font-size:1.4rem;">arrow_forward</span><span class="label">arrow_forward</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">pause</span><span class="label">pause</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">play_arrow</span><span class="label">play_arrow</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">volume_off</span><span class="label">volume_off</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">volume_up</span><span class="label">volume_up</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 20;font-size:1.4rem;">expand_less</span><span class="label">expand_less</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 20;font-size:1.4rem;">close</span><span class="label">close</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">open_in_new</span><span class="label">open_in_new</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">keyboard_double_arrow_down</span><span class="label">keyboard_double_<br>arrow_down</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;font-size:1.4rem;">mail</span><span class="label">mail</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 20;font-size:1.4rem;">chevron_left</span><span class="label">chevron_left</span></div>
+                <div class="sg-icon-tile"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 20;font-size:1.4rem;">chevron_right</span><span class="label">chevron_right</span></div>
+            </div>
+        </div>
+
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> Icon variation-settings are set inline on every usage instead of via CSS utility classes. There's no defined set of icon size/weight tokens (e.g. <code>.icon-sm</code>, <code>.icon-md</code>, <code>.icon-filled-bold</code>). This makes global icon weight changes expensive.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SPACING & LAYOUT
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-spacing" class="sg-section">
+        <p class="sg-label">Foundation</p>
+        <h2 class="sg-title">Spacing &amp; Layout</h2>
+        <p class="sg-desc">All layout uses the standard Tailwind spacing scale. The main constraint is the <code>.content-container</code> class which caps width and adds horizontal padding.</p>
+
+        <table class="sg-table">
+            <thead><tr><th>Token</th><th>Value</th><th>Used for</th></tr></thead>
+            <tbody>
+                <tr><td><code>.content-container</code></td><td>max-width: 1400px, px: 2rem</td><td>All page sections</td></tr>
+                <tr><td>Section vertical padding</td><td><code>py-24</code> / <code>lg:py-32</code></td><td>All utility and vision sections</td></tr>
+                <tr><td>Card gap</td><td><code>gap-5</code> / <code>gap-8</code></td><td>Card grids</td></tr>
+                <tr><td>Hero rail padding (mobile)</td><td>1.5rem L/R</td><td>.hero-rail</td></tr>
+                <tr><td>Hero rail padding (md)</td><td>2.5rem L/R</td><td>.hero-rail @768px</td></tr>
+                <tr><td>Hero rail padding (lg)</td><td>4rem L/R</td><td>.hero-rail @1024px</td></tr>
+                <tr><td>Feature section min-height</td><td>86vh (≥1024px)</td><td>Vision sections, hero</td></tr>
+                <tr><td>Feature section min-height (mobile)</td><td>700px (&lt;1024px)</td><td>Marine, Family, Community</td></tr>
+            </tbody>
+        </table>
+
+        <p class="sg-sub">Breakpoints (Tailwind defaults)</p>
+        <table class="sg-table">
+            <thead><tr><th>Name</th><th>Width</th><th>Primary use</th></tr></thead>
+            <tbody>
+                <tr><td><code>sm</code></td><td>640px</td><td>2-col news grid</td></tr>
+                <tr><td><code>md</code></td><td>768px</td><td>Promo item width, hero layout</td></tr>
+                <tr><td><code>lg</code></td><td>1024px</td><td>Hero min-height, hero-rail padding, feature sections</td></tr>
+                <tr><td><code>xl</code></td><td>1280px</td><td>4-col news grid</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         MOTION & TIMING
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-motion" class="sg-section">
+        <p class="sg-label">Foundation</p>
+        <h2 class="sg-title">Motion &amp; Timing</h2>
+        <p class="sg-desc">Transition durations used across components. No CSS custom properties define these — they are hardcoded per element.</p>
+
+        <table class="sg-table">
+            <thead><tr><th>Duration</th><th>Easing</th><th>Used for</th></tr></thead>
+            <tbody>
+                <tr><td><code>0.12s</code></td><td>ease</td><td>Vision menu popup item hover background</td></tr>
+                <tr><td><code>0.15s</code></td><td>ease</td><td>Checkbox mark fill, tooltip icon hover, tooltip fade</td></tr>
+                <tr><td><code>0.18s</code></td><td>ease</td><td>Filter pill transform/color, dir-open-btn color/bg</td></tr>
+                <tr><td><code>0.2s</code></td><td>ease</td><td>Nav link color/bg, promo dots, card transform</td></tr>
+                <tr><td><code>0.22s</code></td><td>ease</td><td>Card shadow transitions (neumorphic base)</td></tr>
+                <tr><td><code>0.25s</code></td><td>ease</td><td>News feed card shadow</td></tr>
+                <tr><td><code>0.3s</code></td><td>ease</td><td>Sponsor logo opacity (via Tailwind duration-200)</td></tr>
+                <tr><td><code>0.32s</code></td><td>ease</td><td>Service item icon shadow</td></tr>
+                <tr><td><code>0.5s</code></td><td>ease / ease-in-out</td><td>Hero section, promo image hover, promo card img, animate-on-scroll (anime.js)</td></tr>
+                <tr><td><code>0.5s</code></td><td>cubic-bezier(0.4,0,0.2,1)</td><td>Events drawer slide-in</td></tr>
+                <tr><td><code>0.65s</code></td><td>ease</td><td>Location list item opacity/shadow (IntersectionObserver)</td></tr>
+                <tr><td><code>0.5s</code></td><td>ease</td><td>Hero bg image opacity, hero bg image scale (snap/fade)</td></tr>
+            </tbody>
+        </table>
+
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> All timing values are magic numbers duplicated in CSS. Recommend defining a small set of tokens: <code>--duration-fast: 0.15s</code>, <code>--duration-base: 0.22s</code>, <code>--duration-slow: 0.5s</code>, <code>--duration-slowest: 0.65s</code>.
+        </div>
+
+        <p class="sg-sub">Scroll-Driven Animations (anime.js)</p>
+        <p style="font-size:0.8rem;color:#475569;line-height:1.6;">Elements with <code>.animate-on-scroll</code> start at <code>opacity: 0</code> and are animated in by <code>main.js</code> using <code>IntersectionObserver</code> + <code>anime()</code>. Properties animated: <code>opacity 0→1</code>, <code>translateY 30→0</code>. Duration: 700ms, easing: <code>easeOutExpo</code>.</p>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         Z-INDEX STACK
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-zindex" class="sg-section">
+        <p class="sg-label">Foundation</p>
+        <h2 class="sg-title">Z-Index Stack</h2>
+        <p class="sg-desc">Layers used across the page, from bottom to top.</p>
+
+        <table class="sg-table">
+            <thead><tr><th>Layer</th><th>z-index</th><th>Element</th></tr></thead>
+            <tbody>
+                <tr><td>Background</td><td>0</td><td>Hero bg layer wrapper</td></tr>
+                <tr><td>Gradients / overlays</td><td>10</td><td><code>#heroBgGradientLR</code>, center gradient, bottom gradient</td></tr>
+                <tr><td>Hero content</td><td>20</td><td><code>.relative.z-20</code> hero rail + promo bar</td></tr>
+                <tr><td>Video controls</td><td>40</td><td><code>#heroBgVideoControls</code></td></tr>
+                <tr><td>Sticky mobile section headers</td><td>40</td><td><code>#sticky-marine/family/community</code></td></tr>
+                <tr><td>Vision dropdown</td><td>60</td><td><code>.hero-vision-menu-popup</code></td></tr>
+                <tr><td>Sticky nav bar</td><td>50</td><td><code>.utility-quick-nav</code></td></tr>
+                <tr><td>Wireframe label / switcher</td><td>50</td><td>Orange proto label (top-left of hero)</td></tr>
+                <tr><td>Events Drawer</td><td>100</td><td><code>#eventsDrawer</code></td></tr>
+                <tr><td>Directory Modal</td><td>9999</td><td><code>#directoryModal</code></td></tr>
+            </tbody>
+        </table>
+
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> Nav bar is <code>z-50</code> while mobile sticky headers are also <code>z-40</code> — the sticky headers correctly sit below the nav but this is controlled by coincidence rather than explicit stacking context documentation. The proto label (z-50) and nav bar (z-50) are at the same level, which could cause overlap if their positions ever overlap.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         BUTTONS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-buttons" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Buttons</h2>
+        <p class="sg-desc">No shared <code>.btn</code> base class exists. Each button variant is built from Tailwind utilities directly. The patterns below are the recurring combinations.</p>
+
+        <p class="sg-sub">On dark backgrounds</p>
+        <div class="sg-preview-dark" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;">
+            <!-- Primary red -->
+            <a href="#" class="inline-flex items-center justify-center bg-mccs-red hover:bg-[#8b0000] text-white px-10 py-4 font-black uppercase text-xs tracking-widest rounded shadow-xl shadow-red-950/20 transition-all hover:-translate-y-1">
+                Primary CTA
+            </a>
+            <!-- Ghost white border -->
+            <a href="#" class="inline-flex flex-col items-start justify-center bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-3 font-black uppercase rounded transition-all">
+                <span class="text-[8px] font-black uppercase tracking-[0.25em] text-white/45 leading-none mb-1">Community Services</span>
+                <span class="text-xs tracking-widest leading-none">Ghost Secondary</span>
+            </a>
+            <!-- Red small pill (nav) -->
+            <a href="#" class="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-mccs-red hover:text-white transition">
+                <span class="material-symbols-outlined" style="font-size:0.9rem;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">local_offer</span>
+                Sponsor Pill
+            </a>
+            <!-- Events CTA button -->
+            <a href="#"
+               class="flex items-center justify-center gap-2 w-fit py-2.5 px-5 font-black text-[10px] uppercase tracking-widest text-white rounded transition-all"
+               style="background:#b91c1c;"
+               onmouseenter="this.style.background='#7f1212'" onmouseleave="this.style.background='#b91c1c'">
+                <span class="material-symbols-outlined" style="font-size:0.85rem;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">open_in_new</span>
+                View All Events
+            </a>
+        </div>
+
+        <p class="sg-sub">On light backgrounds</p>
+        <div class="sg-preview-grey" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;">
+            <!-- Dir open btn -->
+            <button class="dir-open-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black uppercase tracking-widest">
+                <span class="material-symbols-outlined" style="font-size:1rem;font-variation-settings:'FILL' 0,'wght' 600,'GRAD' 0,'opsz' 20;">grid_view</span>
+                Full Directory
+            </button>
+            <!-- Filter pill active -->
+            <button class="loc-filter-btn is-active-filter px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest">
+                All Locations
+            </button>
+            <!-- Filter pill default -->
+            <button class="loc-filter-btn px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest">
+                Fitness
+            </button>
+            <!-- Load more ghost -->
+            <button class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-400 hover:text-mccs-red transition-colors">
+                Load More
+                <span class="material-symbols-outlined" style="font-size:1rem;font-variation-settings:'FILL' 0,'wght' 700,'GRAD' 0,'opsz' 20;">keyboard_double_arrow_down</span>
+            </button>
+            <!-- Newsletter subscribe -->
+            <button type="button" class="inline-flex items-center gap-1.5 bg-mccs-red hover:bg-[#8b0000] active:bg-[#6b0000] text-white px-5 py-3.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all">
+                <span class="material-symbols-outlined" style="font-size:0.95rem;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">mark_email_read</span>
+                Subscribe
+            </button>
+        </div>
+
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> No shared <code>.btn</code> or <code>.btn-primary</code> / <code>.btn-ghost</code> classes. Every button re-declares all padding, font, and color utilities from scratch, making future-wide changes time-consuming.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> No <code>:focus-visible</code> ring styles defined anywhere. Keyboard navigation has no visual indicator, which is a WCAG 2.4.7 (Focus Visible) violation.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> No <code>disabled</code> state styling for buttons (only partially handled via <code>button.disabled = true</code> in JS for the Load More button).
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         NEUMORPHIC CARDS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-cards-neumorphic" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Cards — Neumorphic</h2>
+        <p class="sg-desc">Used extensively for interactive items on light (<code>#f1f4f8</code>) backgrounds. Three distinct classes with identical shadow logic but different elevation starting points.</p>
+
+        <div class="sg-preview-grey" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;">
+            <!-- news-feed-card -->
+            <div class="news-feed-card rounded-2xl overflow-hidden" style="cursor:pointer;">
+                <div class="p-3 pb-0">
+                    <div class="rounded-xl aspect-video" style="background:#e8ecf1;"></div>
+                </div>
+                <div class="p-5 pt-4">
+                    <time class="text-[10px] font-bold text-mccs-red uppercase tracking-widest">March 16, 2026</time>
+                    <h3 class="mt-2 text-lg font-black text-slate-900 leading-tight">News Feed Card<br><span class="text-mccs-blue">.news-feed-card</span></h3>
+                    <p class="mt-1 text-sm text-slate-500 line-clamp-2">Resting shadow, hover raises, active presses inward.</p>
+                </div>
+            </div>
+
+            <!-- quick-access-card -->
+            <div class="quick-access-card rounded-2xl p-5" style="cursor:pointer;">
+                <div class="qa-tile">
+                    <div style="width:48px;height:48px;border-radius:12px;background:#e8ecf1;margin-bottom:0.75rem;"></div>
+                    <span class="text-xs font-black text-slate-700 uppercase tracking-tight text-center">Quick Access</span>
+                    <span class="qa-label text-[10px] text-slate-400 mt-0.5">.quick-access-card</span>
+                </div>
+            </div>
+
+            <!-- services-location-item (fully in-view) -->
+            <button class="services-location-item is-inview" style="cursor:pointer;">
+                <div style="display:flex;gap:12px;align-items:center;">
+                    <div class="services-item-icon" style="background:#f1f4f8;">
+                        <span class="material-symbols-outlined text-mccs-red" style="font-size:1rem;">fitness_center</span>
+                    </div>
+                    <div>
+                        <div class="text-xs font-black text-slate-800 uppercase tracking-tight">Location Item</div>
+                        <div class="text-[10px] text-slate-400">.services-location-item.is-inview</div>
+                    </div>
+                    <span class="material-symbols-outlined services-item-arrow ml-auto">chevron_right</span>
+                </div>
+            </button>
+        </div>
+
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> <code>.news-feed-card</code> is defined twice in <code>styles.css</code> (lines ~660 and ~724) with different base shadow values. The second definition wins. The first (no resting shadow) definition is dead code that should be removed.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> No dark mode variant for neumorphic cards. On <code>prefers-color-scheme: dark</code>, the <code>#f1f4f8</code> base surface will clash with the dark page background. Dark mode neumorphic surfaces need different shadow colours.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         FLAT CARDS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-cards-flat" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Cards — Flat / Bordered</h2>
+        <p class="sg-desc">Used in the Windward Hub (newcomers) and Latest News sections. White background, <code>#dbe4f0</code> border, subtle drop shadow.</p>
+
+        <div class="sg-preview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+            <div class="hub-feature-card">
+                <div style="width:32px;height:32px;border-radius:8px;background:#e8ecf1;margin-bottom:0.75rem;"></div>
+                <h4 class="text-sm font-black text-slate-800 mb-1">Hub Feature Card</h4>
+                <p class="text-xs text-slate-500 line-clamp-2">.hub-feature-card — hover lifts, border turns blue.</p>
+            </div>
+            <div class="latest-news-card" style="overflow:hidden;">
+                <div style="aspect-ratio:16/9;background:#e8ecf1;"></div>
+                <div style="padding:0.75rem;">
+                    <h4 class="text-sm font-black text-slate-800">Latest News Card</h4>
+                    <p class="text-xs text-slate-400 mt-0.5">.latest-news-card — border-blue on hover.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         NAVIGATION BAR
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-nav" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Navigation Bar</h2>
+        <p class="sg-desc">Sticky <code>top-0</code>, full-width red bar. Links use the <code>.nav-link</code> pill pattern.</p>
+
+        <div style="border-radius:0.75rem;overflow:hidden;border:1px solid #e2e8f0;">
+            <nav class="bg-[#b91c1c]/95 backdrop-blur-md text-white border-b border-white/10 shadow-md">
+                <div style="max-width:1400px;margin:0 auto;padding:0 2rem;">
+                    <div class="flex items-center justify-center overflow-x-auto whitespace-nowrap py-0" style="scrollbar-width:none;">
+                        <div class="flex items-center gap-1 py-2">
+                            <a href="#" class="nav-link text-[11px] font-extrabold uppercase tracking-wide">MCB Hawaii</a>
+                            <a href="#" class="nav-link text-[11px] font-extrabold uppercase tracking-wide active">Latest Updates</a>
+                        </div>
+                        <div class="w-px h-5 bg-white/20 mx-2 flex-shrink-0"></div>
+                        <div class="flex items-center gap-1 py-2">
+                            <a href="#" class="nav-link text-[11px] font-extrabold uppercase tracking-wide">Marine</a>
+                            <a href="#" class="nav-link text-[11px] font-extrabold uppercase tracking-wide">Family</a>
+                            <a href="#" class="nav-link text-[11px] font-extrabold uppercase tracking-wide">Community</a>
+                            <a href="#" class="nav-link text-[11px] font-extrabold uppercase tracking-wide">On-Base Services</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="sg-gap-box" style="margin-top:1rem;">
+            <strong>Gap:</strong> The scroll spy that adds <code>.active</code> is in <code>main.js</code> (IntersectionObserver on sections), but there is no <code>.active</code> visual distinction defined for dark mode. The <code>::after</code> pseudo-element underline was removed (<code>content: none</code>) — no visual active indicator other than font-weight change and a slight white bg.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> No mobile hamburger / collapsed nav pattern defined. On narrow screens the nav scrolls horizontally (hidden scrollbar). This may need a collapsed menu for production.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SECTION EYEBROWS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-eyebrow" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Section Eyebrows</h2>
+        <p class="sg-desc">Consistent section intros: red rule + category label. Used on every major section. Two colour variants exist — red (Vision sections) and blue (Utility sections).</p>
+
+        <div class="sg-preview" style="display:flex;flex-direction:column;gap:2rem;">
+            <!-- Red eyebrow (on light) -->
+            <div>
+                <div class="inline-flex items-center gap-3">
+                    <span class="w-12 h-[2px] bg-mccs-red"></span>
+                    <span class="text-[11px] font-black uppercase tracking-[0.4em] text-mccs-red">Focus: Performance and Lethality</span>
+                </div>
+            </div>
+            <!-- Blue eyebrow (on light) -->
+            <div>
+                <div class="inline-flex items-center gap-3">
+                    <span class="w-12 h-[2px] bg-mccs-blue"></span>
+                    <span class="text-[11px] font-black uppercase tracking-[0.4em] text-mccs-blue">MCB Hawaii Community Hub</span>
+                </div>
+            </div>
+            <!-- Red gradient rule (Vision sections, dark) -->
+            <div class="sg-preview-dark" style="border-radius:0.5rem;padding:1.5rem;">
+                <div class="inline-flex items-center gap-3">
+                    <span class="w-12 h-[2px] flex-shrink-0" style="background: linear-gradient(to right, #ef4444, #7f1212);"></span>
+                    <span class="text-[11px] font-black uppercase tracking-[0.4em] text-mccs-red">Focus: Performance and Lethality</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sg-gap-box" style="margin-top:1rem;">
+            <strong>Gap:</strong> The rule uses inline <code>&lt;span class="w-12 h-[2px]"&gt;</code> with different gradient vs. solid fills depending on section. There's no reusable class for this pattern. Recommend <code>.section-eyebrow</code> with variants.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         FORM ELEMENTS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-forms" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Form Elements</h2>
+        <p class="sg-desc">Only one form exists on the page: the Newsletter signup strip. It uses an email field with an embedded submit button in a pill container.</p>
+
+        <div class="sg-preview-dark" style="border-radius:0.75rem;padding:2rem;">
+            <div style="max-width:460px;">
+                <div class="flex items-center bg-white/8 border border-white/15 rounded-2xl overflow-hidden backdrop-blur-sm focus-within:border-white/40 focus-within:bg-white/12 transition-all">
+                    <span class="material-symbols-outlined pl-4 text-white/30 flex-shrink-0 select-none" style="font-size:1.1rem;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20;">mail</span>
+                    <input type="email" placeholder="your.email@example.com" class="flex-1 bg-transparent text-white placeholder-white/25 text-sm font-medium px-3 py-3.5 focus:outline-none min-w-0">
+                    <button type="button" class="flex-shrink-0 inline-flex items-center gap-1.5 bg-mccs-red hover:bg-[#8b0000] active:bg-[#6b0000] text-white px-5 py-3.5 m-1 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all">
+                        <span class="material-symbols-outlined" style="font-size:0.95rem;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">mark_email_read</span>
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="sg-gap-box" style="margin-top:1rem;">
+            <strong>Gap:</strong> No error/validation state defined for the email input (invalid email, empty submit). The form has <code>required</code> but no custom error styling — browser defaults will show, which don't match the design language.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> No success state (post-submit). The form currently only has <code>onsubmit="return false;"</code> — no confirmation message, no loading state, no error message.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> No other form input types defined (text, select, textarea, search). Only the email input exists. If the directory search or any future form uses these, styles will need to be created from scratch.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         CHECKBOXES & TOOLTIP
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-checkboxes" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Checkboxes &amp; Tooltip</h2>
+        <p class="sg-desc">Custom checkbox group used in the newsletter strip. Screen-reader-only <code>&lt;input&gt;</code> hidden with <code>.sr-only</code>; visual state controlled via CSS sibling selectors. Paired with an info tooltip on hover.</p>
+
+        <div class="sg-preview-dark" style="border-radius:0.75rem;padding:2rem;">
+            <p class="text-[9px] font-black uppercase tracking-widest text-white/30 mb-3">I'm interested in</p>
+            <div class="flex flex-col gap-1.5">
+                <div class="flex items-center gap-2">
+                    <label class="nl-checkbox-label">
+                        <input type="checkbox" checked class="sr-only">
+                        <span class="nl-checkbox-mark"></span>
+                        <span class="nl-checkbox-text">Marine (checked)</span>
+                    </label>
+                    <div class="nl-tooltip-wrap">
+                        <span class="nl-tooltip-icon">?</span>
+                        <div class="nl-tooltip-box">Hover the ? to see tooltip. Performance, fitness, readiness programs.</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="nl-checkbox-label">
+                        <input type="checkbox" class="sr-only">
+                        <span class="nl-checkbox-mark"></span>
+                        <span class="nl-checkbox-text">Family (unchecked)</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         PROMO CAROUSEL
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-carousel" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Promo Carousel</h2>
+        <p class="sg-desc">Full-bleed scroll-snap horizontal carousel inside the hero footer bar. Driven by <code>main.js</code> (IntersectionObserver dots + prev/next). Uses <code>.promo-full-bleed</code> → <code>.promo-track</code> → <code>.promo-item</code> structure.</p>
+
+        <div class="sg-preview-dark" style="padding:1rem 0 1rem;">
+            <div class="promo-full-bleed">
+                <div class="promo-track" style="padding-left:1.5rem;">
+                    <div class="promo-item" style="background:#1e3a8a;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);font-size:0.75rem;font-weight:700;">promo-item 1</div>
+                    <div class="promo-item" style="background:#0b1428;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);font-size:0.75rem;font-weight:700;">promo-item 2</div>
+                    <div class="promo-item" style="background:#b91c1c;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);font-size:0.75rem;font-weight:700;">promo-item 3</div>
+                </div>
+            </div>
+            <div style="padding:0.75rem 1.5rem 0;display:flex;align-items:center;justify-content:space-between;">
+                <div class="flex items-center gap-3">
+                    <button class="promo-dot is-active h-1 w-10 rounded-full bg-mccs-red"></button>
+                    <button class="promo-dot h-1 w-4 rounded-full bg-white/30"></button>
+                    <button class="promo-dot h-1 w-4 rounded-full bg-white/30"></button>
+                </div>
+                <div class="flex items-center gap-2 text-white">
+                    <button class="h-8 w-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-slate-900 transition"><span class="material-symbols-outlined text-sm">arrow_back</span></button>
+                    <button class="h-8 w-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-slate-900 transition"><span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         EVENTS DRAWER
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-drawer" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Events Drawer</h2>
+        <p class="sg-desc">Fixed right-side panel (<code>z-[100]</code>), 352px total width (52px tab + 300px panel). Slides in via <code>transform: translateX()</code>. Visible only when v4 hero variant is active. Populated by async fetch from the MCCS Hawaii events feed.</p>
+
+        <div class="sg-preview-dark" style="position:relative;height:280px;overflow:hidden;border-radius:0.75rem;">
+            <!-- Static mockup of the drawer (not interactive in styleguide) -->
+            <div style="position:absolute;right:0;top:0;bottom:0;width:352px;display:flex;">
+                <!-- Tab -->
+                <div style="width:52px;background:#b91c1c;border-radius:6px 0 0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 12px;color:#fff;">
+                    <span class="material-symbols-outlined" style="font-size:1.3rem;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">calendar_month</span>
+                    <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;font-weight:900;letter-spacing:0.18em;text-transform:uppercase;">Events</span>
+                    <span class="material-symbols-outlined" style="font-size:1rem;opacity:0.7;">chevron_left</span>
+                </div>
+                <!-- Panel -->
+                <div style="flex:1;background:rgba(8,16,33,0.97);backdrop-filter:blur(20px);border-left:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;">
+                    <div style="padding:1rem;border-bottom:1px solid rgba(255,255,255,0.07);">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                            <span style="width:2rem;height:2px;background:linear-gradient(to right,#ef4444,#7f1212);flex-shrink:0;"></span>
+                            <span style="font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.3em;color:rgba(255,255,255,0.5);">MCB Hawaii</span>
+                        </div>
+                        <h3 style="color:#fff;font-weight:900;font-size:1rem;letter-spacing:-0.02em;">Upcoming <span style="color:#b91c1c;">Events</span></h3>
+                    </div>
+                    <div style="flex:1;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.06);">
+                        <div style="display:flex;gap:12px;">
+                            <div style="width:48px;height:48px;border-radius:6px;background:linear-gradient(135deg,#ef4444,#7f1212);flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                                <span style="font-size:10px;font-weight:900;text-transform:uppercase;color:rgba(255,255,255,0.85);line-height:1;margin-bottom:2px;">MAR</span>
+                                <span style="font-size:20px;font-weight:900;color:#fff;line-height:1;">22</span>
+                            </div>
+                            <div>
+                                <div style="font-size:13px;font-weight:800;color:#fff;line-height:1.35;margin-bottom:4px;">Example Event Title</div>
+                                <div style="font-size:11px;color:rgba(255,255,255,0.45);display:flex;align-items:center;gap:3px;"><span class="material-symbols-outlined" style="font-size:11px;">location_on</span>Kaneohe Bay, HI</div>
+                                <div style="font-size:11px;color:#ef4444;display:flex;align-items:center;gap:3px;margin-top:2px;font-weight:700;"><span class="material-symbols-outlined" style="font-size:11px;">schedule</span>10:00 HST</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         MAP & LOCATION LIST
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-map" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Services Map &amp; Location List</h2>
+        <p class="sg-desc">Two-column layout: Leaflet map (left) + scrollable location list (right), inside a neumorphic outer shell. Location items animate in via IntersectionObserver using the <code>.is-inview</code> class. Filter pills above the list narrow the results.</p>
+
+        <div class="sg-preview-grey" style="display:flex;flex-direction:column;gap:1rem;">
+            <!-- Map stage shell -->
+            <div class="services-map-stage" style="max-width:300px;">
+                <div class="services-map-canvas" style="height:120px;background:#c8d8e8;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#64748b;">Leaflet map renders here</div>
+            </div>
+            <!-- List panel with items -->
+            <div class="services-list-panel" style="max-width:340px;">
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;padding:0.5rem 0 0.75rem;">
+                    <button class="loc-filter-btn is-active-filter px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest">All</button>
+                    <button class="loc-filter-btn px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest">Fitness</button>
+                    <button class="loc-filter-btn px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest">Dining</button>
+                </div>
+                <button class="services-location-item is-inview" style="margin-bottom:0.5rem;">
+                    <div style="display:flex;gap:12px;align-items:center;">
+                        <div class="services-item-icon" style="background:#f1f4f8;"><span class="material-symbols-outlined text-mccs-red" style="font-size:1rem;">fitness_center</span></div>
+                        <div><div class="text-xs font-black text-slate-800 uppercase">Human Performance Center</div><div class="text-[10px] text-slate-400 mt-0.5">Fitness &middot; Anderson Field</div></div>
+                        <span class="material-symbols-outlined services-item-arrow ml-auto">chevron_right</span>
+                    </div>
+                </button>
+                <button class="services-location-item is-inview is-active">
+                    <div style="display:flex;gap:12px;align-items:center;">
+                        <div class="services-item-icon" style="background:#f1f4f8;"><span class="material-symbols-outlined text-mccs-blue" style="font-size:1rem;">restaurant</span></div>
+                        <div><div class="text-xs font-black text-slate-800 uppercase">Mess Hall</div><div class="text-[10px] text-slate-400 mt-0.5">Dining &middot; Main Side</div></div>
+                        <span class="material-symbols-outlined services-item-arrow ml-auto">chevron_right</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <p class="sg-sub">Map Marker</p>
+        <div class="sg-preview-grey" style="display:flex;gap:1rem;align-items:center;">
+            <div class="mccs-map-marker"><span class="material-symbols-outlined" style="font-size:1rem;">fitness_center</span></div>
+            <div class="mccs-map-marker"><span class="material-symbols-outlined" style="font-size:1rem;">restaurant</span></div>
+            <div class="mccs-map-marker"><span class="material-symbols-outlined" style="font-size:1rem;">local_grocery_store</span></div>
+            <p style="font-size:0.8rem;color:#475569;"><code>.mccs-map-marker</code> — red circle, white icon, 30px. Custom Leaflet divIcon.</p>
+        </div>
+
+        <div class="sg-gap-box" style="margin-top:1rem;">
+            <strong>Gap:</strong> Map popup/tooltip styles (Leaflet default popups) are not overridden. If popups are used for location info, they'll display with unstyled Leaflet defaults.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> <code>.services-location-item</code> starts at <code>opacity: 0</code> for the IntersectionObserver effect, but there's no fallback for users who have <code>prefers-reduced-motion</code> set — they'd see a flash of invisible content.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         DIRECTORY MODAL
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-modal" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Directory Modal</h2>
+        <p class="sg-desc">Full-screen overlay at <code>z-[9999]</code> with frosted dark backdrop and a white/dark scrollable card inside. Opened via <code>openDirectoryModal()</code> in <code>main.js</code>. Contains search input, tag rail, and scrollable directory list.</p>
+
+        <!-- Static mockup (not full interactive) -->
+        <div style="position:relative;height:340px;background:rgba(8,16,33,0.78);backdrop-filter:blur(6px);border-radius:1rem;overflow:hidden;">
+            <div style="position:absolute;inset:1.5rem;background:#fff;border-radius:1.5rem;box-shadow:0 40px 80px rgba(0,0,0,0.4);display:flex;flex-direction:column;overflow:hidden;">
+                <!-- Modal header -->
+                <div style="padding:1.25rem 1.5rem;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+                    <div>
+                        <p style="font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.3em;color:#b91c1c;margin-bottom:2px;">MCB Hawaii</p>
+                        <h2 style="font-size:1.5rem;font-weight:900;letter-spacing:-0.04em;color:#0f172a;margin:0;">Full Services <span style="color:#b91c1c;">Directory</span></h2>
+                    </div>
+                    <button onclick="this.closest('[style]').closest('[style]').style.display='none'" style="width:36px;height:36px;border-radius:9999px;border:1px solid #e2e8f0;background:#f8fafc;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                        <span class="material-symbols-outlined" style="font-size:1rem;">close</span>
+                    </button>
+                </div>
+                <!-- Search -->
+                <div style="padding:0.75rem 1.5rem;border-bottom:1px solid #f1f5f9;flex-shrink:0;">
+                    <div style="display:flex;align-items:center;gap:0.5rem;background:#f1f4f8;border-radius:0.75rem;padding:0.6rem 1rem;">
+                        <span class="material-symbols-outlined" style="font-size:1.1rem;color:#94a3b8;">search</span>
+                        <input type="text" placeholder="Search programs, services…" style="background:transparent;border:none;outline:none;font-size:0.85rem;color:#0f172a;width:100%;">
+                    </div>
+                </div>
+                <!-- Tag rail -->
+                <div style="padding:0.6rem 1.5rem;display:flex;gap:0.5rem;flex-shrink:0;overflow-x:auto;border-bottom:1px solid #f1f5f9;">
+                    <button class="loc-filter-btn is-active-filter px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest">All</button>
+                    <button class="loc-filter-btn px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest">Fitness</button>
+                    <button class="loc-filter-btn px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest">Dining</button>
+                    <button class="loc-filter-btn px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest">Recreation</button>
+                </div>
+                <!-- Placeholder body -->
+                <div style="flex:1;padding:1rem 1.5rem;overflow-y:auto;display:flex;flex-direction:column;gap:0.5rem;">
+                    <p style="font-size:0.75rem;color:#94a3b8;font-weight:600;">Populated by loadDirectoryData() in main.js. Renders renderDirList() + renderTagRail() using loc-filter-btn + services-location-item components.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sg-gap-box" style="margin-top:1rem;">
+            <strong>Gap:</strong> The modal search input has no custom styling — it inherits browser default <code>&lt;input&gt;</code> appearance. If the browser applies auto-fill styling (yellow background) it will clash.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> Modal has no defined open/close animation — it uses CSS <code>display: none ↔ block</code> toggling with no transition. A fade-in/scale-up animation would match the motion language of the rest of the page.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> Focus trap is not implemented — keyboard users can tab outside the modal while it is open (WCAG 2.4.3 focus management).
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         METALLIC GOLD TEXT
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-gold" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Metallic Gold Text Effect</h2>
+        <p class="sg-desc">Two-layer trick: <code>.metallic-family-gold</code> clips a gold gradient to text; <code>.gold-shadow-copy</code> (same text, <code>aria-hidden</code>) provides a 3D emboss shadow behind it.</p>
+
+        <div class="sg-preview-dark" style="padding:2rem;text-align:center;">
+            <div style="position:relative;display:inline-block;font-size:clamp(2.3rem,6vw,5rem);font-weight:900;line-height:0.95;letter-spacing:-0.03em;">
+                <span class="gold-shadow-copy" aria-hidden="true">Resilient Family</span>
+                <span class="metallic-family-gold">Resilient Family</span>
+            </div>
+        </div>
+
+        <p style="font-size:0.8rem;color:#475569;margin-top:1rem;line-height:1.6;">Requires a wrapper <code>position:relative</code>, and both spans present. The shadow copy must be absolutely positioned at <code>left:0;top:0</code>.</p>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         LOADING SKELETON
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-skeleton" class="sg-section">
+        <p class="sg-label">Components</p>
+        <h2 class="sg-title">Loading Skeleton</h2>
+        <p class="sg-desc">Tailwind's <code>animate-pulse</code> pattern. Used as the initial placeholder for news feed cards until the async fetch resolves. Matches the 4-column news grid layout.</p>
+
+        <div class="sg-preview">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.25rem;">
+                <div class="animate-pulse"><div class="rounded-2xl bg-slate-200 aspect-video mb-4"></div><div class="h-3 bg-slate-200 rounded w-1/3 mb-2"></div><div class="h-5 bg-slate-200 rounded w-full mb-1"></div><div class="h-5 bg-slate-200 rounded w-4/5"></div></div>
+                <div class="animate-pulse"><div class="rounded-2xl bg-slate-200 aspect-video mb-4"></div><div class="h-3 bg-slate-200 rounded w-1/3 mb-2"></div><div class="h-5 bg-slate-200 rounded w-full mb-1"></div><div class="h-5 bg-slate-200 rounded w-4/5"></div></div>
+            </div>
+            <p style="font-size:0.75rem;color:#94a3b8;margin-top:0.75rem;">Tailwind <code>animate-pulse</code> + <code>bg-slate-200</code>. No custom CSS needed.</p>
+        </div>
+
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> Skeleton is not used for the events drawer or the map location list — both show spinner-less "Loading…" text instead of a skeleton placeholder.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         HERO VARIANTS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-hero" class="sg-section">
+        <p class="sg-label">Sections / Pages</p>
+        <h2 class="sg-title">Hero Variants</h2>
+        <p class="sg-desc">Three switchable hero layouts controlled by <code>switchHeroVersion()</code> in <code>hero.js</code>. All share a common background layer, gradient overlays, and promo carousel footer.</p>
+
+        <table class="sg-table">
+            <thead><tr><th>ID</th><th>Button label</th><th>Layout</th><th>Background</th><th>Events drawer</th></tr></thead>
+            <tbody>
+                <tr><td><code>v2-sampleb</code></td><td>1. L/R Video</td><td>Text left, empty right (video fills canvas)</td><td>Full-canvas <code>&lt;video&gt;</code> at opacity 0.55; image hidden</td><td>Hidden</td></tr>
+                <tr><td><code>v3-centered</code></td><td>2. Text Centered</td><td>All content centered, radial gradient overlay</td><td>Flipped bg image <code>scaleX(1)</code>; video paused</td><td>Hidden</td></tr>
+                <tr><td><code>v4-events</code></td><td>3. L/R Events</td><td>Text left, drawer peeks from right</td><td>BG image <strong>horizontally flipped</strong> <code>scaleX(-1)</code>; video paused</td><td>Auto-peeks after 800ms</td></tr>
+            </tbody>
+        </table>
+
+        <p class="sg-sub">Background Layer Stack (all variants)</p>
+        <table class="sg-table" style="margin-bottom:1rem;">
+            <thead><tr><th>Element</th><th>z-index</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>#heroBgImg</code></td><td>0 (within bg wrapper)</td><td>Static image; opacity 0.5; transform controlled by JS (scaleX)</td></tr>
+                <tr><td><code>#heroBgVideo</code></td><td>0 (within bg wrapper)</td><td>MP4 video; opacity 0.55 in v2, 0 otherwise</td></tr>
+                <tr><td><code>#heroBgGradientLR</code></td><td>10</td><td>Left-to-right directional dark grad; shown in v2 &amp; v4</td></tr>
+                <tr><td><code>#heroBgGradientCenter</code></td><td>10</td><td>Radial gradient; shown only in v3</td></tr>
+                <tr><td>Bottom fade gradient</td><td>10</td><td>Static <code>linear-gradient(to top, #081021)</code></td></tr>
+                <tr><td>Hero content rail</td><td>20</td><td>Headings, buttons, promo carousel</td></tr>
+            </tbody>
+        </table>
+
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> The orange wireframe prototype switcher (<code class="sg-missing">proto-only</code> label) is baked into the HTML and will need to be removed for production. There's no feature flag or CSS class to hide it.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         VISION SECTIONS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-vision" class="sg-section">
+        <p class="sg-label">Sections / Pages</p>
+        <h2 class="sg-title">Vision Sections (Dark Feature)</h2>
+        <p class="sg-desc">Full-bleed dark feature sections: Marine, Family, Community. All share the same structure and <code>min-height: 86vh</code>. Gradient direction differs: Marine and Community use left-to-right, Family uses right-to-left.</p>
+
+        <table class="sg-table">
+            <thead><tr><th>Section</th><th>CSS class</th><th>Gradient direction</th><th>Image</th></tr></thead>
+            <tbody>
+                <tr><td>Marine</td><td><code>.marine-feature-section</code></td><td>Left→Right (text on left)</td><td>marine-section.jpg</td></tr>
+                <tr><td>Family</td><td><code>.family-feature-section</code></td><td>Right→Left (text on right)</td><td>family-section.jpg</td></tr>
+                <tr><td>Community</td><td><code>.community-feature-section</code></td><td>Left→Right (text on left)</td><td>community-section.jpg</td></tr>
+            </tbody>
+        </table>
+
+        <div class="sg-gap-box" style="margin-top:1rem;">
+            <strong>Gap:</strong> The three feature section CSS classes (<code>.marine-feature-section</code>, <code>.family-feature-section</code>, <code>.community-feature-section</code>) share identical rules for <code>position</code>, <code>min-height</code>, <code>overflow</code>, and <code>background-color</code>. These could be consolidated into a single <code>.vision-feature-section</code> base class.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> The overlay for Family uses <code>270deg</code> while Marine and Community use <code>90deg</code>, but this is defined via inline <code>style</code> attributes on the overlay elements in the HTML — not via the CSS overlay classes (<code>.marine-feature-overlay</code>, <code>.family-feature-overlay</code> etc.). The CSS overlay classes set a default direction that overrides the inline style at some breakpoints.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SPONSOR STRIP
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-sponsors" class="sg-section">
+        <p class="sg-label">Sections / Pages</p>
+        <h2 class="sg-title">Sponsor Strip</h2>
+        <p class="sg-desc">White horizontal scrollable logo strip. Logos are inline SVG drawings (not real brand assets) at 50% opacity, fading to 100% on hover. Followed by a DoD disclaimer note.</p>
+
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> All sponsor logos are custom-drawn SVG approximations, not real brand assets. The SVG icons and sizes are not consistent (viewBox widths vary from 78→172). Real brand logos (PNG/SVG files) would need to replace these.
+        </div>
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> The sponsor strip has no defined way to add/remove sponsors without editing HTML. No CMS integration or data-driven rendering exists.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         NEWSLETTER STRIP
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-newsletter" class="sg-section">
+        <p class="sg-label">Sections / Pages</p>
+        <h2 class="sg-title">Newsletter Strip</h2>
+        <p class="sg-desc">Full-width dark <code>#0f1f3d</code> strip between the Windward Hub and the vision sections. Interest checkboxes → email input → subscribe CTA, all inline on desktop.</p>
+
+        <div class="sg-gap-box">
+            <strong>Gap:</strong> The subscription form is a prototype (<code>onsubmit="return false"</code>) — no backend endpoint, no success/error states, no CAPTCHA/bot protection.
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         ALL IDENTIFIED GAPS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="sg-gaps" class="sg-section">
+        <p class="sg-label">Gaps &amp; Missing</p>
+        <h2 class="sg-title">All Identified Gaps</h2>
+        <p class="sg-desc">Consolidated view of everything flagged throughout this guide. Categorised by priority.</p>
+
+        <p class="sg-sub" style="margin-top:0.5rem;">🔴 Accessibility (WCAG)</p>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem;">
+            <div class="sg-gap-box"><strong>No :focus-visible styles</strong> — Keyboard navigation has no visible focus ring on any interactive element. WCAG 2.4.7.</div>
+            <div class="sg-gap-box"><strong>No focus trap in modal</strong> — Keyboard users can tab out of the open directory modal. WCAG 2.4.3.</div>
+            <div class="sg-gap-box"><strong>prefers-reduced-motion not respected</strong> — <code>.animate-on-scroll</code> elements start invisible and animate in; no fallback for users who prefer no motion. WCAG 2.3.3.</div>
+            <div class="sg-gap-box"><strong>No dark mode neumorphic cards</strong> — Neumorphic surfaces use a hardcoded light background (#f1f4f8). They will look broken in forced dark mode.</div>
+        </div>
+
+        <p class="sg-sub">🟡 Design System Completeness</p>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem;">
+            <div class="sg-gap-box"><strong>No .btn base class</strong> — All button variants re-declare every Tailwind utility from scratch. Recommend <code>.btn</code>, <code>.btn-primary</code>, <code>.btn-ghost</code>.</div>
+            <div class="sg-gap-box"><strong>No heading hierarchy classes</strong> — No <code>.sg-h2</code>, <code>.sg-h3</code>, etc. Headings are sized ad-hoc per section.</div>
+            <div class="sg-gap-box"><strong>No CSS custom properties for tokens</strong> — Colors, shadow values, and transition durations are all hardcoded magic numbers throughout the stylesheet.</div>
+            <div class="sg-gap-box"><strong>Duplicate .news-feed-card definition</strong> — Two conflicting definitions in styles.css. The first (no resting shadow) is dead code.</div>
+            <div class="sg-gap-box"><strong>Gold color has no hover/active states</strong> — military-gold and family-gold are used as text/accent but have no interactive state tokens.</div>
+            <div class="sg-gap-box"><strong>Icon variation-settings are always inline</strong> — No utility classes for icon weight/fill combinations (<code>.icon-filled-bold</code> etc.).</div>
+            <div class="sg-gap-box"><strong>Section eyebrow has no reusable class</strong> — The red-rule + eyebrow label pattern is repeated across every section using raw HTML spans.</div>
+            <div class="sg-gap-box"><strong>Vision feature section classes are duplicated</strong> — .marine-, .family-, and .community-feature-section share identical base rules that could be a shared <code>.vision-feature-section</code>.</div>
+        </div>
+
+        <p class="sg-sub">🔵 Feature / Prototype Completeness</p>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem;">
+            <div class="sg-gap-box"><strong>No form validation states</strong> — Email input has no error/success styling. Browser defaults will show on invalid submit.</div>
+            <div class="sg-gap-box"><strong>Newsletter form is a stub</strong> — <code>onsubmit="return false"</code>. No endpoint, no loading, no success/error message.</div>
+            <div class="sg-gap-box"><strong>No modal open/close animation</strong> — Directory modal uses display:none toggles with no transition. Feels abrupt compared to the drawer's smooth slide.</div>
+            <div class="sg-gap-box"><strong>No loading skeleton in events drawer or location list</strong> — Only the news feed uses animate-pulse skeletons. The others show plain text "Loading…".</div>
+            <div class="sg-gap-box"><strong>Sponsor logos are placeholder SVGs</strong> — Not real brand assets; varying viewBox sizes and stroke styles.</div>
+            <div class="sg-gap-box"><strong>Map marker style only covers icon type</strong> — No hover state or selected state on Leaflet map markers.</div>
+            <div class="sg-gap-box"><strong>Leaflet popups unstyled</strong> — If location popups are needed on the map, they'll render with Leaflet's default styles.</div>
+            <div class="sg-gap-box"><strong>Wireframe proto switcher not removable via flag</strong> — The orange hero switcher panel is hardcoded HTML with no CSS class or flag to hide it in production.</div>
+            <div class="sg-gap-box"><strong>No mobile nav hamburger</strong> — On narrow screens the nav bar scrolls horizontally (hidden scrollbar). No collapsed hamburger menu pattern is defined.</div>
+            <div class="sg-gap-box"><strong>Sticky mobile section headers are incomplete</strong> — The CTA button inside them shows "CTA BUTTON" placeholder text and links to <code>#</code>.</div>
+        </div>
+
+        <p class="sg-sub" style="color:#166534;">✅ What's well-defined</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="sg-done">Brand color palette</span>
+            <span class="sg-done">Neumorphic shadow system</span>
+            <span class="sg-done">Hero variant switching (hero.js)</span>
+            <span class="sg-done">Promo carousel (scroll + dots)</span>
+            <span class="sg-done">Vision menu dropdown</span>
+            <span class="sg-done">Events drawer slide</span>
+            <span class="sg-done">Custom checkboxes + tooltip</span>
+            <span class="sg-done">Newsletter strip layout</span>
+            <span class="sg-done">Scroll-spy nav active state</span>
+            <span class="sg-done">IntersectionObserver animations</span>
+            <span class="sg-done">Metallic gold text effect</span>
+            <span class="sg-done">Async events + news feeds</span>
+            <span class="sg-done">Leaflet map + location list</span>
+            <span class="sg-done">Directory modal + search + tags</span>
+            <span class="sg-done">Sponsor strip + disclaimer</span>
+            <span class="sg-done">Dark mode backgrounds</span>
+            <span class="sg-done">Fluid typography (clamp)</span>
+            <span class="sg-done">Responsive layout (md/lg/xl)</span>
+            <span class="sg-done">Video bg controls (play/pause/mute)</span>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    // Highlight active sidebar link on scroll
+    const sections = document.querySelectorAll('.sg-section');
+    const links    = document.querySelectorAll('#sg-sidebar a');
+
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                links.forEach(l => {
+                    // Do not remove sg-active from intro or top-level styleguide links during scroll
+                    if(l.getAttribute('href') !== 'design-system-intro.html' && l.getAttribute('href') !== 'styleguide.html') {
+                        l.classList.remove('sg-active');
+                    }
+                });
+                // Match links like "styleguide.html#sg-brand" or "#sg-brand"
+                const active = document.querySelector(`#sg-sidebar a[href$="#${e.target.id}"]`);
+                if (active) active.classList.add('sg-active');
+            }
+        });
+    }, { rootMargin: '-10% 0px -85% 0px' });
+
+    sections.forEach(s => obs.observe(s));
+</script>
+
+<script>
+    function toggleSgMenu() {
+        document.getElementById('sg-sidebar').classList.toggle('active');
+        document.querySelector('.sg-overlay').classList.toggle('active');
+    }
+</script>
+</body>
+</html>

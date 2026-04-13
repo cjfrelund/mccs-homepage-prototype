@@ -1,0 +1,681 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buttons - Meridian Design System</title>
+    <!-- Tailwind CSS (via CDN for prototyping) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mccs-red': '#c8102e',
+                        'mccs-blue': '#102A45',
+                        'mccs-gold': '#b5924b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet">
+    <!-- Custom Styleguide Styles -->
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        /* Sidebar styles */
+        :root {
+            --sidebar-width: 260px;
+            --topbar-height: 60px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #f8fafc; /* Tailwind slate-50 */
+            color: #334155; /* Tailwind slate-700 */
+        }
+
+        /* Top bar for mobile */
+        .sg-top-bar {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--topbar-height);
+            background-color: #0f172a;
+            color: white;
+            z-index: 50;
+            align-items: center;
+            padding: 0 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .sg-menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.5rem;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #sg-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: #0f172a;
+            color: #94a3b8;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            box-sizing: border-box;
+            border-right: 1px solid #1e293b;
+            z-index: 40;
+            transition: transform 0.3s ease;
+        }
+
+        #sg-sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            margin-bottom: 0.25rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        #sg-sidebar a:hover {
+            background-color: #1e293b;
+            color: white;
+        }
+
+        #sg-sidebar a.sg-active {
+            background-color: #c8102e;
+            color: white;
+            font-weight: 600;
+        }
+
+        .sg-section-head {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            padding-left: 0.75rem;
+        }
+
+        #sg-main {
+            margin-left: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .sg-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 30;
+        }
+
+        @media (max-width: 1024px) {
+            .sg-top-bar { display: flex; }
+            #sg-sidebar { transform: translateX(-100%); padding-top: calc(var(--topbar-height) + 1rem); }
+            #sg-sidebar.open { transform: translateX(0); }
+            #sg-main { margin-left: 0; padding-top: var(--topbar-height); }
+            .sg-overlay.open { display: block; }
+        }
+
+        /* Demo box setup */
+        .demo-box-vision {
+            background: linear-gradient(135deg, #102A45 0%, #081021 100%);
+            border: 1px solid #1e3a8a;
+        }
+        .demo-box-utility {
+            background-color: #f1f4f8;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* Code block */
+        .code-block {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 relative">
+
+<!-- Mobile Top Bar -->
+<div class="sg-top-bar">
+    <button class="sg-menu-btn" onclick="toggleSgMenu()" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <span style="font-size:1rem;font-weight:800;letter-spacing:0.05em;">Meridian Design System</span>
+</div>
+
+<!-- Overlay -->
+<div class="sg-overlay" onclick="toggleSgMenu()"></div>
+
+<nav id="sg-sidebar" aria-label="Style Guide Navigation">
+    <p style="font-size:0.7rem;font-weight:900;text-transform:uppercase;letter-spacing:0.15em;color:#fff;margin-bottom:1.5rem;line-height:1.2;">Meridian<br><span style="color:rgba(255,255,255,0.35);font-weight:700;">Design System</span></p>
+
+    <span class="sg-section-head">Overview</span>
+    <a href="design-system-intro.html">Introduction</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="components.html">Components</a>
+
+    <span class="sg-section-head">Design Guide</span>
+    <a href="styleguide.html">Full Style Guide</a>
+
+    <span class="sg-section-head">Foundation</span>
+    <a href="styleguide.html#sg-brand">Brand Colors</a>
+    <a href="styleguide.html#sg-surface">Surface Colors</a>
+    <a href="styleguide.html#sg-typography">Typography</a>
+    <a href="styleguide.html#sg-icons">Icon System</a>
+    <a href="styleguide.html#sg-spacing">Spacing &amp; Layout</a>
+    <a href="styleguide.html#sg-motion">Motion &amp; Timing</a>
+    <a href="styleguide.html#sg-zindex">Z-Index Stack</a>
+
+    <span class="sg-section-head">Components</span>
+    <a href="buttons.html" class="sg-active">Buttons</a>
+    <a href="styleguide.html#sg-cards-neumorphic">Cards â€” Neumorphic</a>
+    <a href="styleguide.html#sg-cards-flat">Cards â€” Flat</a>
+    <a href="styleguide.html#sg-nav">Navigation Bar</a>
+    <a href="styleguide.html#sg-eyebrow">Section Eyebrows</a>
+    <a href="styleguide.html#sg-forms">Form Elements</a>
+    <a href="styleguide.html#sg-checkboxes">Checkboxes &amp; Tooltip</a>
+    <a href="styleguide.html#sg-carousel">Promo Carousel</a>
+    <a href="styleguide.html#sg-drawer">Events Drawer</a>
+    <a href="styleguide.html#sg-map">Map &amp; Location List</a>
+    <a href="styleguide.html#sg-modal">Directory Modal</a>
+    <a href="styleguide.html#sg-gold">Metallic Gold Text</a>
+    <a href="styleguide.html#sg-skeleton">Loading Skeleton</a>
+
+    <span class="sg-section-head">Sections / Pages</span>
+    <a href="styleguide.html#sg-hero">Hero Variants</a>
+    <a href="styleguide.html#sg-vision">Vision Sections</a>
+    <a href="styleguide.html#sg-sponsors">Sponsor Strip</a>
+    <a href="styleguide.html#sg-newsletter">Newsletter Strip</a>
+
+    <span class="sg-section-head">Gaps &amp; Missing</span>
+    <a href="styleguide.html#sg-gaps">All Identified Gaps</a>
+</nav>
+
+<main id="sg-main">
+    
+    <header class="py-16 px-10 md:px-20 bg-white border-b border-slate-200">
+        <div class="max-w-5xl">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-mccs-red font-bold text-sm tracking-widest uppercase">Base Elements</span>
+                <span class="text-slate-300">/</span>
+                <span class="text-slate-500 font-medium text-sm tracking-widest uppercase">Buttons</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-6">
+                Buttons
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl leading-relaxed">
+                Buttons trigger actions or navigation. In Meridian, button styling explicitly shifts depending on whether the user is in a <strong>Vision</strong> environment (dark, emotional, flat) or a <strong>Utility</strong> environment (light, tactile, neumorphic).
+            </p>
+        </div>
+    </header>
+
+    <section class="max-w-5xl mx-auto px-10 py-16 flex-1 w-full">
+        
+        <p class="text-slate-600 mb-12 max-w-3xl leading-relaxed text-lg">
+            Meridian's button architecture ditches standard flattening in favor of highly tactile <strong>Neumorphism</strong> in Utility contexts, and immersive <strong>Glassmorphism/High-Contrast</strong> in Vision contexts. A button's appearance is entirely driven by its environment and the depth of action it represents.
+        </p>
+
+        <!-- Tabs Header -->
+        <div class="flex items-center gap-4 mb-12 border-b border-slate-200">
+            <button id="btn-tab-vision" class="document-tab active-tab px-6 py-4 font-bold text-sm tracking-wide uppercase border-b-2 border-mccs-red text-slate-900 transition-colors cursor-pointer">
+                Vision Buttons
+            </button>
+            <button id="btn-tab-utility" class="document-tab px-6 py-4 font-bold text-sm tracking-wide uppercase border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition-colors cursor-pointer">
+                Utility Buttons
+            </button>
+        </div>
+
+        <!-- Tab Contents Wrapper -->
+        <div id="tabs-container">
+
+        <!-- Vision Buttons -->
+        <div id="content-vision" class="tab-pane block">
+        <div class="mb-24">
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-4">Vision Buttons (Glassmorphic)</h2>
+            <p class="text-slate-600 mb-8 max-w-3xl leading-relaxed">
+                Vision actions live on dark atmospheric backgrounds (Heroes, Feature strips). Instead of being soft, these tools intentionally feature sharper corners, high-contrast brand styling, and glassmorphic blurs. This creates an <strong>edgier, high-impact feel</strong> designed to evoke deep emotion and stand out against chaotic imagery.
+            </p>
+
+            <div class="demo-box-vision p-10 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-12 items-start relative overflow-hidden mb-12">
+                <!-- Atmospheric glow behind vision section -->
+                <div class="absolute inset-0 bg-blue-500/10 mix-blend-screen pointer-events-none"></div>
+
+                <!-- Primary Filled -->
+                <div class="flex flex-col gap-4 relative z-10">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-white uppercase tracking-widest text-xs border-b border-white/20 pb-2 w-full">1. Primary Filled</h4>
+                        <p class="text-sm text-blue-100/70 max-w-[280px] mb-4 min-h-[60px]">High emphasis primary Hero CTA. Flat, high contrast, and aggressive hover translation.</p>
+                        
+                        <!-- Interactive Demo -->
+                        <button class="bg-mccs-red hover:bg-[#8b0000] text-white px-8 py-3.5 font-black uppercase text-xs tracking-[0.15em] rounded shadow-xl shadow-black/50 transition-transform duration-300 hover:-translate-y-1 block cursor-pointer outline-none focus:outline-none">
+                            Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Secondary Tonal / Glass -->
+                <div class="flex flex-col gap-4 relative z-10">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-white uppercase tracking-widest text-xs border-b border-white/20 pb-2 w-full">2. Secondary Glassmorphic</h4>
+                        <p class="text-sm text-blue-100/70 max-w-[280px] mb-4 min-h-[60px]">Alternative actions on rich backgrounds. Uses backdrop blurs and semi-transparent borders.</p>
+                        
+                        <!-- Interactive Demo -->
+                        <button class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-3.5 font-black uppercase text-xs tracking-[0.15em] rounded shadow-lg transition-all duration-300 cursor-pointer outline-none focus:outline-none">
+                            The Marine
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tertiary Ghost / Text -->
+                <div class="flex flex-col gap-4 relative z-10">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-white uppercase tracking-widest text-xs border-b border-white/20 pb-2 w-full">3. Tertiary Ghost / Text</h4>
+                        <p class="text-sm text-blue-100/70 max-w-[280px] mb-4 min-h-[60px]">Subtle navigational links. Pure white resting state, transitioning to brand red on hover.</p>
+                        
+                        <!-- Interactive Demo -->
+                        <button class="text-white hover:text-mccs-red px-3 py-2 text-sm font-bold transition-colors duration-200 flex items-center gap-2 group cursor-pointer outline-none focus:outline-none">
+                            Discover <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-800 mb-6">Icon Integration</h3>
+            <p class="text-slate-600 mb-6 leading-relaxed max-w-3xl">
+                Icons in the vision context are sleek and bright, ensuring they cut through dark atmospheric backgrounds to provide rapid recognition.
+            </p>
+            
+            <div class="demo-box-vision p-10 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-12 items-start relative overflow-hidden mb-6">
+                <!-- Atmospheric glow -->
+                <div class="absolute inset-0 bg-blue-500/10 mix-blend-screen pointer-events-none"></div>
+
+                <!-- Text with Icon -->
+                <div class="flex flex-col gap-4 relative z-10">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-white uppercase tracking-widest text-xs border-b border-white/20 pb-2 w-full">Text + Trailing Icon</h4>
+                        <p class="text-sm text-blue-100/70 max-w-[280px] mb-4 min-h-[60px]">Used when the action indicates movement or searching within a dark section.</p>
+                        
+                        <button class="bg-mccs-red hover:bg-[#8b0000] text-white px-8 py-3.5 flex items-center gap-3 font-black uppercase text-xs tracking-[0.15em] rounded shadow-xl shadow-black/50 transition-transform duration-300 hover:-translate-y-1 cursor-pointer outline-none focus:outline-none">
+                            Find Now <span class="material-symbols-outlined text-[18px]">search</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Icon Only -->
+                <div class="flex flex-col gap-4 relative z-10">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-white uppercase tracking-widest text-xs border-b border-white/20 pb-2 w-full">Square (Icon Only)</h4>
+                        <p class="text-sm text-blue-100/70 max-w-[280px] mb-4 min-h-[60px]">Glassy container for standalone interactions like video play triggers.</p>
+                        
+                        <button class="w-12 h-12 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center rounded shadow-lg transition-all duration-300 cursor-pointer outline-none focus:outline-none">
+                            <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Text Only -->
+                <div class="flex flex-col gap-4 relative z-10">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-white uppercase tracking-widest text-xs border-b border-white/20 pb-2 w-full">Text Only</h4>
+                        <p class="text-sm text-blue-100/70 max-w-[280px] mb-4 min-h-[60px]">Clean actions where an icon would clutter the composition.</p>
+                        
+                        <button class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-3.5 font-black uppercase text-xs tracking-[0.15em] rounded shadow-lg transition-all duration-300 cursor-pointer outline-none focus:outline-none">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-800 mb-6 mt-12">Vision Groups / Segmented Controls</h3>
+            <p class="text-slate-600 mb-6 leading-relaxed max-w-3xl">
+                Segmented buttons in Vision mode use translucent glass tracks that elegantly blur the background imagery while remaining legible.
+            </p>
+            
+            <div class="demo-box-vision p-10 rounded-2xl grid grid-cols-1 md:grid-cols-2 gap-12 items-start relative overflow-hidden">
+                <!-- Atmospheric glow -->
+                <div class="absolute inset-0 bg-blue-500/10 mix-blend-screen pointer-events-none"></div>
+
+                <!-- Floating Switcher -->
+                <div class="flex flex-col gap-4 relative z-10">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-white uppercase tracking-widest text-xs border-b border-white/20 pb-2 w-full">1. Glass Tonal Track</h4>
+                        <p class="text-sm text-blue-100/70 max-w-[280px] mb-4 min-h-[60px]">A blurred, glassmorphic track. Unselected variants fade into the background, while the active variant receives a distinct high opacity background core.</p>
+
+                        <!-- Interactive Demo -->
+                        <div class="vision-track-group inline-flex items-center gap-1 p-1 bg-black/40 backdrop-blur-md rounded-lg border border-white/10 shadow-xl">
+                            <button class="vision-track-btn px-6 py-2 text-xs font-bold bg-white/20 text-white rounded shadow-sm cursor-pointer outline-none focus:outline-none">Story</button>
+                            <button class="vision-track-btn px-6 py-2 text-xs font-bold text-white/60 hover:text-white hover:bg-white/10 rounded transition-all cursor-pointer outline-none focus:outline-none">Stats</button>
+                            <button class="vision-track-btn px-6 py-2 text-xs font-bold text-white/60 hover:text-white hover:bg-white/10 rounded transition-all cursor-pointer outline-none focus:outline-none">Impact</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimal Inline Group -->
+                <div class="flex flex-col gap-4 relative z-10">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-white uppercase tracking-widest text-xs border-b border-white/20 pb-2 w-full">2. Outlined Connected Tools</h4>
+                        <p class="text-sm text-blue-100/70 max-w-[280px] mb-4 min-h-[60px]">A stark, transparent container used exclusively for cyclical tools like carousel arrows or structural pagination triggers.</p>
+
+                        <!-- Interactive Demo -->
+                        <div class="flex items-center gap-0 border border-white/20 rounded-full overflow-hidden shadow-lg bg-white/5 backdrop-blur-sm">
+                            <button class="h-10 w-12 flex items-center justify-center text-white hover:bg-white/20 transition-all border-r border-white/20 group cursor-pointer outline-none focus:outline-none"><span class="material-symbols-outlined text-[20px] group-hover:-translate-x-0.5 transition-transform">chevron_left</span></button>
+                            <button class="h-10 w-12 flex items-center justify-center text-white hover:bg-white/20 transition-all group cursor-pointer outline-none focus:outline-none"><span class="material-symbols-outlined text-[20px] group-hover:translate-x-0.5 transition-transform">chevron_right</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-slate-200 mb-16">
+        </div> <!-- End Vision Tab Pane -->
+
+        <!-- Utility Buttons -->
+        <div id="content-utility" class="tab-pane hidden">
+        <div class="mb-24">
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-4">Utility Buttons (Neumorphic)</h2>
+            <p class="text-slate-600 mb-8 max-w-3xl leading-relaxed">
+                Used in directories, headers, forms, and service pages. Unlike the edgy Vision components, Utility tools leverage deep, rounded neumorphic shadows to simulate soft physical toggles. This provides a <strong>soft, tactile interaction</strong> that promotes reassurance, helping users remain calm and comfortable when completing complex functional tasks.            </p>
+
+            <div class="demo-box-utility p-10 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 items-start">
+                                <!-- Primary Raised -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-slate-800 uppercase tracking-widest text-xs border-b border-slate-200 pb-2 w-full">1. Primary Action</h4>
+                        <p class="text-sm text-slate-500 max-w-[280px] mb-4 min-h-[60px]">High emphasis actions. Permanently raised neumorphic structure without heavy color fill. High visibility text.</p>
+                        
+                        <!-- Interactive Demo -->
+                        <button class="px-6 py-3 rounded-2xl font-extrabold text-sm text-mccs-red bg-[#f6f8fb] transition-all shadow-[6px_6px_12px_rgba(174,183,196,0.8),-6px_-6px_12px_rgba(255,255,255,1)] hover:-translate-y-[2px] hover:shadow-[8px_8px_16px_rgba(174,183,196,0.9),-8px_-8px_16px_rgba(255,255,255,1)] active:shadow-[inset_4px_4px_10px_rgba(174,183,196,0.85),inset_-3px_-3px_8px_rgba(255,255,255,0.9)] active:translate-y-[0] cursor-pointer outline-none focus:outline-none">
+                            Primary Action
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Secondary / Outline to Neumorphic -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-slate-800 uppercase tracking-widest text-xs border-b border-slate-200 pb-2 w-full">2. Secondary Action</h4>
+                        <p class="text-sm text-slate-500 max-w-[280px] mb-4 min-h-[60px]">Starts as a simple outline. On hover, transforms into a raised neumorphic element. Depresses on press.</p>
+                        
+                        <!-- Interactive Demo -->
+                        <button class="dir-open-btn px-6 py-3 font-extrabold text-sm rounded-2xl flex items-center justify-center cursor-pointer outline-none focus:outline-none">
+                            Secondary Action
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tertiary Ghost / Text -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-slate-800 uppercase tracking-widest text-xs border-b border-slate-200 pb-2 w-full">3. Tertiary Action</h4>
+                        <p class="text-sm text-slate-500 max-w-[280px] mb-4 min-h-[60px]">Low emphasis supporting links. Subtle hover color shifts and arrow nudges. No shadows.</p>
+                        
+                        <!-- Interactive Demo -->
+                        <button class="text-slate-600 hover:text-mccs-red px-3 py-2 rounded-lg text-sm font-bold transition-colors duration-200 cursor-pointer outline-none focus:outline-none">
+                            Tertiary Action
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-800 mb-6">Icon Integration</h3>
+            <p class="text-slate-600 mb-6 leading-relaxed max-w-3xl">
+                Icons play a critical role in rapid visual recognition. The Utility button architecture supports icons dynamically, whether they are paired with text or stand alone as a primary square button.
+            </p>
+            
+            <div class="demo-box-utility p-10 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-12 mb-6 items-start">
+                
+                <!-- Text with Icon -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-slate-800 uppercase tracking-widest text-xs border-b border-slate-200 pb-2 w-full">Text + Trailing Icon</h4>
+                        <p class="text-sm text-slate-500 max-w-[280px] mb-4 min-h-[60px]">Used when the action indicates movement (forward arrows) or searching/expanding functionality.</p>
+                        
+                        <button class="px-6 py-3 rounded-2xl flex items-center gap-3 font-extrabold text-sm text-mccs-red bg-[#f6f8fb] transition-all shadow-[6px_6px_12px_rgba(174,183,196,0.8),-6px_-6px_12px_rgba(255,255,255,1)] hover:-translate-y-[2px] hover:shadow-[8px_8px_16px_rgba(174,183,196,0.9),-8px_-8px_16px_rgba(255,255,255,1)] active:shadow-[inset_4px_4px_10px_rgba(174,183,196,0.85),inset_-3px_-3px_8px_rgba(255,255,255,0.9)] active:translate-y-[0] cursor-pointer outline-none focus:outline-none">
+                            Find Facility <span class="material-symbols-outlined text-[18px]">search</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Icon Only -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-slate-800 uppercase tracking-widest text-xs border-b border-slate-200 pb-2 w-full">Square (Icon Only)</h4>
+                        <p class="text-sm text-slate-500 max-w-[280px] mb-4 min-h-[60px]">Used heavily for structural tools like menu toggles, back buttons, or pagination arrows. Width matches height.</p>
+                        
+                        <button class="w-12 h-12 rounded-xl flex items-center justify-center text-slate-700 bg-[#f6f8fb] transition-all shadow-[6px_6px_12px_rgba(174,183,196,0.8),-6px_-6px_12px_rgba(255,255,255,1)] hover:-translate-y-[2px] hover:shadow-[8px_8px_16px_rgba(174,183,196,0.9),-8px_-8px_16px_rgba(255,255,255,1)] hover:text-mccs-red active:shadow-[inset_4px_4px_10px_rgba(174,183,196,0.85),inset_-3px_-3px_8px_rgba(255,255,255,0.9)] active:translate-y-[0] cursor-pointer outline-none focus:outline-none">
+                            <span class="material-symbols-outlined text-[20px]">filter_list</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Text Only -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-slate-800 uppercase tracking-widest text-xs border-b border-slate-200 pb-2 w-full">Text Only</h4>
+                        <p class="text-sm text-slate-500 max-w-[280px] mb-4 min-h-[60px]">Ideal for generic form actions (like "Cancel") where an icon would add unnecessary noise to the design.</p>
+                        
+                        <button class="px-6 py-3 rounded-2xl font-extrabold text-sm text-slate-600 bg-[#f6f8fb] transition-all shadow-[6px_6px_12px_rgba(174,183,196,0.8),-6px_-6px_12px_rgba(255,255,255,1)] hover:-translate-y-[2px] hover:shadow-[8px_8px_16px_rgba(174,183,196,0.9),-8px_-8px_16px_rgba(255,255,255,1)] active:shadow-[inset_4px_4px_10px_rgba(174,183,196,0.85),inset_-3px_-3px_8px_rgba(255,255,255,0.9)] active:translate-y-[0] cursor-pointer outline-none focus:outline-none">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-800 mb-6">Utility Groups / Segmented Controls</h3>
+            <p class="text-slate-600 mb-6 leading-relaxed max-w-3xl">
+                Segmented buttons help users select options, switch views, or filter UI elements by combining multiple states into a unified Neumorphic system.
+            </p>
+            <div class="demo-box-utility p-10 rounded-2xl grid grid-cols-1 md:grid-cols-2 gap-12 items-start bg-[#f1f4f8]">
+                
+                <!-- Connected Segmented Control -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-slate-800 uppercase tracking-widest text-xs border-b border-slate-200 pb-2 w-full">1. Neumorphic Track</h4>
+                        <p class="text-sm text-slate-500 max-w-[280px] mb-4 min-h-[60px]">A unified depressed track. Unselected variants are embedded flat within the inset container, while the selected variant raises into an elevated state.</p>
+                        
+                        <!-- Interactive Demo -->
+                                  <div class="neu-track-group inline-flex rounded-xl p-1.5 bg-[#f6f8fb] shadow-[inset_4px_4px_10px_rgba(174,183,196,0.85),inset_-3px_-3px_8px_rgba(255,255,255,0.9)]">
+                                      <button type="button" class="neu-track-btn px-5 py-2 text-sm font-bold text-slate-600 rounded-lg hover:text-mccs-red transition-all cursor-pointer outline-none focus:outline-none">
+                                          List
+                                      </button>
+                                      <button type="button" class="neu-track-btn px-5 py-2 text-sm font-extrabold text-mccs-blue bg-[#f6f8fb] rounded-lg shadow-[4px_4px_10px_rgba(174,183,196,0.75),-4px_-4px_10px_rgba(255,255,255,1)] transition-all cursor-pointer outline-none focus:outline-none">
+                                          Map
+                                      </button>
+                                      <button type="button" class="neu-track-btn px-5 py-2 text-sm font-bold text-slate-600 rounded-lg hover:text-mccs-red transition-all cursor-pointer outline-none focus:outline-none">
+                                          Grid
+                                      </button>
+                                  </div>
+                    </div>
+                </div>
+
+                <!-- Fluid Pill Group -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col items-start gap-4">
+                        <h4 class="font-bold text-slate-800 uppercase tracking-widest text-xs border-b border-slate-200 pb-2 w-full">2. Fluid Pill Rail (Filters)</h4>
+                        <p class="text-sm text-slate-500 max-w-[280px] mb-4 min-h-[60px]">Separated tactile tags. Default is slightly raised. Selection presses the pill down into the surface via heavy inset shadows.</p>
+                        
+                        <!-- Interactive Demo -->
+                        <div class="neu-pill-group flex flex-wrap items-center gap-3">
+                            <!-- Selected state -->
+                            <button class="neu-pill-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-[#edf0f5] text-[#1e3a8a] shadow-[inset_4px_4px_10px_rgba(174,183,196,0.8),inset_-3px_-3px_8px_rgba(255,255,255,0.9)] translate-y-0 cursor-pointer outline-none focus:outline-none">
+                                All
+                            </button>
+                            <!-- Raised state -->
+                            <button class="neu-pill-btn px-4 py-2 rounded-full text-xs font-bold bg-[#f6f8fb] text-slate-600 transition-all shadow-[4px_4px_10px_rgba(174,183,196,0.75),-4px_-4px_10px_rgba(255,255,255,1)] hover:shadow-[6px_6px_12px_rgba(174,183,196,0.85),-6px_-6px_12px_rgba(255,255,255,1)] hover:-translate-y-[2px] active:shadow-[inset_4px_4px_10px_rgba(174,183,196,0.8),inset_-3px_-3px_8px_rgba(255,255,255,0.9)] active:translate-y-[0] cursor-pointer outline-none focus:outline-none">
+                                Dining
+                            </button>
+                            <!-- Raised state -->
+                            <button class="neu-pill-btn px-4 py-2 rounded-full text-xs font-bold bg-[#f6f8fb] text-slate-600 transition-all shadow-[4px_4px_10px_rgba(174,183,196,0.75),-4px_-4px_10px_rgba(255,255,255,1)] hover:shadow-[6px_6px_12px_rgba(174,183,196,0.85),-6px_-6px_12px_rgba(255,255,255,1)] hover:-translate-y-[2px] active:shadow-[inset_4px_4px_10px_rgba(174,183,196,0.8),inset_-3px_-3px_8px_rgba(255,255,255,0.9)] active:translate-y-[0] cursor-pointer outline-none focus:outline-none">
+                                Fitness
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-slate-200 mb-16">
+
+        <!-- Global Actions -->
+        <div class="mb-24">
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-4">Global Actions</h2>
+            <p class="text-slate-600 mb-8 max-w-3xl leading-relaxed">
+                Global actions are agnostic to the Vision or Utility dichotomy. They live persistently across all states to guarantee access to critical functionsâ€”like the global <strong>Events Drawer</strong>â€”no matter how deep a user is within an experience.
+            </p>
+
+            <div class="p-8 rounded-2xl border border-slate-200 bg-white grid grid-cols-1 md:grid-cols-3 gap-8 items-start shadow-sm">
+                
+                <!-- Elevated / Global Tab -->
+                <div class="flex flex-col items-center gap-4 text-center">
+                    <button class="text-white flex flex-col items-center justify-center gap-1 py-3 px-2 bg-[#b91c1c] hover:bg-[#7f1212] rounded-l-md shadow-[-4px_0_16px_rgba(0,0,0,0.5)] transition-colors h-24">
+                        <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                        <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 9px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;">Events</span>
+                    </button>
+                    <div class="text-xs text-slate-500">
+                        <span class="font-bold uppercase tracking-widest block text-slate-700 mb-1">Global Tab</span>
+                        Persistent edge-anchored trigger.
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 text-sm text-slate-600 leading-relaxed bg-slate-50 p-6 rounded-xl border border-slate-100">
+                    <h4 class="font-bold text-slate-800 uppercase tracking-wider mb-2">Architectural Rules</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Fixed Positioning:</strong> Always remain anchored to the viewport edge (e.g., right-aligned sticky tabs) rather than inline with page content.</li>
+                        <li><strong>Maximum Z-Index:</strong> Built with heavy localized drop-shadows to ensure they stand out over both light Utility sections and dark Vision sections safely.</li>
+                        <li><strong>Brand High-Contrast:</strong> Uses the primary <code class="text-xs font-mono bg-slate-200 px-1.5 py-0.5 rounded text-red-700">bg-[#b91c1c]</code> to guarantee immediate recognition over chaotic background photography or white space.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-slate-200 mb-16">
+
+        </section>
+</main>
+
+<script>
+    // Mobile menu toggle
+    function toggleSgMenu() {
+        const sidebar = document.getElementById('sg-sidebar');
+        const overlay = document.querySelector('.sg-overlay');
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('open');
+    }
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Documentation Tabs Logic
+        const tabBtns = document.querySelectorAll('.document-tab');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active styling from all
+                tabBtns.forEach(b => {
+                    b.classList.remove('border-mccs-red', 'text-slate-900', 'active-tab');
+                    b.classList.add('border-transparent', 'text-slate-500');
+                });
+                // Add active to clicked
+                btn.classList.remove('border-transparent', 'text-slate-500');
+                btn.classList.add('border-mccs-red', 'text-slate-900', 'active-tab');
+
+                // Hide all content panes
+                tabPanes.forEach(pane => {
+                    pane.classList.remove('block');
+                    pane.classList.add('hidden');
+                });
+
+                // Show correct pane
+                if(btn.id === 'btn-tab-vision') {
+                    document.getElementById('content-vision').classList.remove('hidden');
+                    document.getElementById('content-vision').classList.add('block');
+                } else if(btn.id === 'btn-tab-utility') {
+                    document.getElementById('content-utility').classList.remove('hidden');
+                    document.getElementById('content-utility').classList.add('block');
+                }
+            });
+        });
+
+        // Vision Track Group Logic
+        const visTrackBtns = document.querySelectorAll('.vision-track-btn');
+        const visSelectedClasses = 'bg-white/20 text-white shadow-sm'.split(' ');
+        const visUnselectedClasses = 'text-white/60 hover:text-white hover:bg-white/10'.split(' ');
+
+        visTrackBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const parent = btn.closest('.vision-track-group');
+                parent.querySelectorAll('.vision-track-btn').forEach(b => {
+                    b.classList.remove(...visSelectedClasses);
+                    b.classList.add(...visUnselectedClasses);
+                });
+                btn.classList.remove(...visUnselectedClasses);
+                btn.classList.add(...visSelectedClasses);
+            });
+        });
+
+        // Track Group Logic
+        // Track Group Logic
+        const pillBtns = document.querySelectorAll('.neu-pill-btn');
+        const pillSelectedClasses = 'bg-[#edf0f5] text-[#1e3a8a] shadow-[inset_4px_4px_10px_rgba(174,183,196,0.8),inset_-3px_-3px_8px_rgba(255,255,255,0.9)] translate-y-0'.split(' ');
+        const pillUnselectedClasses = 'bg-[#f6f8fb] text-slate-600 shadow-[4px_4px_10px_rgba(174,183,196,0.75),-4px_-4px_10px_rgba(255,255,255,1)] hover:shadow-[6px_6px_12px_rgba(174,183,196,0.85),-6px_-6px_12px_rgba(255,255,255,1)] hover:-translate-y-[2px] active:shadow-[inset_4px_4px_10px_rgba(174,183,196,0.8),inset_-3px_-3px_8px_rgba(255,255,255,0.9)] active:translate-y-[0]'.split(' ');
+
+        pillBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const parent = btn.closest('.neu-pill-group');
+                parent.querySelectorAll('.neu-pill-btn').forEach(b => {
+                    b.classList.remove(...pillSelectedClasses);
+                    b.classList.add(...pillUnselectedClasses);
+                });
+                btn.classList.remove(...pillUnselectedClasses);
+                btn.classList.add(...pillSelectedClasses);
+            });
+        });
+    });
+</script>
+</body>
+</html>
+
+
+
+
+
+
