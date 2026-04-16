@@ -6,10 +6,4 @@ services:
     container_name: mccs-prototype
     restart: unless-stopped
     ports:
-      - "8099:80"
-    networks:
-      - newfrelundsite_default
-
-networks:
-  newfrelundsite_default:
-    external: true
+      - "8100:80"
